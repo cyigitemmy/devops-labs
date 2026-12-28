@@ -1,0 +1,10 @@
+$ ../lab01-1/check.sh ada-dev
+PASS  [2]  Ubuntu 24.04 or newer is running
+PASS  [1]  the machine has about 4 GB of memory or more
+PASS  [1]  at least 10 GB of disk space is free
+PASS  [2]  git, curl, nano, python3 and ssh are installed
+PASS  [1]  you are working as an ordinary user
+PASS  [1]  the SSH server answers on port 22
+PASS  [1]  Git knows your name, email and main branch
+PASS  [1]  the Internet can be reached
+Score 10/10   ada-dev   2026-12-28

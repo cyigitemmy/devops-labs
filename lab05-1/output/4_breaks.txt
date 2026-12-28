@@ -1,0 +1,13 @@
+$ docker compose up -d
+dependency failed to start: container fees-desk-api-1 is unhealthy
+$ docker compose ps -a --format "table {{.Service}}\t{{.Status}}"
+SERVICE   STATUS
+api       Restarting (1) Less than a second ago
+db        Up 7 seconds (healthy)
+queue     Up 7 seconds (healthy)
+web       Created
+worker    Created
+$ docker compose logs --tail 1 api
+api-1  | ERROR cannot reach database at localhost: Connection to 
+localhost:5432 refused. Check that the hostname and port are correct and that 
+the postmaster is accepting TCP/IP connections.

@@ -1,0 +1,14 @@
+$ git merge feature/late-fee
+Auto-merging fees.conf
+CONFLICT (content): Merge conflict in fees.conf
+Automatic merge failed; fix conflicts and then commit the result.
+$ cat fees.conf
+currency=NGN
+tuition=85000
+<<<<<<< HEAD
+late_fee=0
+grace_days=14
+=======
+late_fee=1059
+grace_days=0
+>>>>>>> feature/late-fee

@@ -1,0 +1,2 @@
+$ ../lab01-2/start.sh ada-dev
+Your log and an empty answer sheet are in the folder delivery.

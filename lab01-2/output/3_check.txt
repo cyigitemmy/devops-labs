@@ -1,0 +1,7 @@
+$ ../lab01-2/check.sh ada-dev
+PASS  [2]  change lead time
+PASS  [2]  deployment frequency
+PASS  [2]  failed deployment recovery time
+PASS  [2]  change fail rate
+PASS  [2]  deployment rework rate
+Score 10/10   ada-dev   2026-12-28

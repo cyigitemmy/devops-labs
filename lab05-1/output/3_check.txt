@@ -1,0 +1,8 @@
+$ ../lab05-1/check.sh ada-dev
+PASS  [2]  all five services are running
+PASS  [2]  api, db and queue report that they are healthy
+PASS  [1]  the page shows your own school code, SCH-3559
+PASS  [2]  a payment passes through every service
+PASS  [1]  the web service cannot reach the database directly
+PASS  [2]  payments survive when containers are replaced
+Score 10/10   ada-dev   2026-12-28

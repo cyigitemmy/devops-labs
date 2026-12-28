@@ -1,0 +1,2 @@
+$ ../lab01-2/check.sh ada-dev
+This log is not the original one for ada-dev. Score 0/10

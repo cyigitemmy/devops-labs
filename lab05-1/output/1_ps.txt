@@ -1,0 +1,7 @@
+$ docker compose ps --format "table {{.Service}}\t{{.Image}}\t{{.Status}}"
+SERVICE   IMAGE                STATUS
+api       fees-api:1.0.0       Up 9 seconds (healthy)
+db        postgres:17-alpine   Up 15 seconds (healthy)
+queue     redis:8-alpine       Up 15 seconds (healthy)
+web       fees-web:1.0.0       Up 4 seconds
+worker    fees-worker:1.0.0    Up 4 seconds

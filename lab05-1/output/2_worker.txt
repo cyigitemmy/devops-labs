@@ -1,0 +1,3 @@
+$ docker compose logs worker
+worker-1  | receipt worker waiting for payments
+worker-1  | payment 1 -> RCT-000001

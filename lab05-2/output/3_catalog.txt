@@ -1,0 +1,2 @@
+$ curl http://localhost:5000/v2/_catalog
+{"repositories":["fees-api","fees-web","fees-worker"]}

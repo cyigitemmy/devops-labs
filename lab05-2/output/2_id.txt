@@ -1,0 +1,6 @@
+$ docker compose exec api id
+uid=10001 gid=10001 groups=10001
+$ docker compose exec worker id
+uid=10001 gid=10001 groups=10001
+$ docker compose exec web id
+uid=1000(node) gid=1000(node) groups=1000(node)

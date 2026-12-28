@@ -1,0 +1,8 @@
+$ ../lab05-2/check.sh ada-dev
+PASS  [2]  the running services use version 1.1.0 images
+PASS  [2]  all three images are stored in your registry
+PASS  [2]  web, api and worker do not run as root
+PASS  [2]  the api container has no build tools inside
+PASS  [1]  the images carry your own label, SCH-3559
+PASS  [1]  the database password is not in any image
+Score 10/10   ada-dev   2026-12-28
