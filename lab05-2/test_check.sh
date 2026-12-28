@@ -3,13 +3,19 @@
 # Needs Docker, free ports 8080 and 5000, and no running fees-desk project.
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd); u=ada-dev; bad=0; t=$(mktemp -d); cd "$t"
+details() {  # what a person needs to see when a case goes wrong
+  echo "--- last messages from Docker Compose"; tail -n 25 "$t/compose.log" 2>/dev/null
+  (cd fees-desk && docker compose ps -a --format '{{.Service}}: {{.Status}}' && docker compose logs --no-color --tail 8) 2>&1
+}
 expect() {  # expect <score> <case> [username]
   out=$("$here/check.sh" "${3:-$u}"); got=$(grep -oE 'Score [0-9]+' <<<"$out" | cut -d' ' -f2)
   if [ "${got:-0}" = "$1" ]; then echo "ok    $2: ${got:-0}/10"
-  else echo "WRONG $2: ${got:-0}, expected $1"; echo "$out"; bad=1; fi
+  else echo "WRONG $2: ${got:-0}, expected $1"; echo "$out"; details; bad=1; fi
 }
 fresh() { cp -r "$here"/solution/* fees-desk/; }
-redo()  { (cd fees-desk; docker compose up -d --build) >/dev/null 2>&1; }
+# Two steps on purpose: with Compose 2.38.2 and Docker's older image store,
+# "up -d --build" builds the new image but can leave the old container running.
+redo()  { (cd fees-desk; docker compose build && docker compose up -d) >"$t/compose.log" 2>&1; }
 docker rmi -f localhost:5000/fees-{web,api,worker}:1.1.0 >/dev/null 2>&1
 docker run -d --name registry-test -p 127.0.0.1:5000:5000 registry:3 >/dev/null
 "$here/../lab05-1/start.sh" $u >/dev/null
@@ -17,9 +23,14 @@ cp -r "$here"/../lab05-1/solution/* fees-desk/; redo
 expect 0 "Laboratory 5.1 finished, 5.2 not started"
 fresh; redo
 expect 8 "images built but not pushed"
-(cd fees-desk; docker compose push) >/dev/null 2>&1
+(cd fees-desk; docker compose push) >"$t/compose.log" 2>&1
 expect 10 "correct answer"
 expect 9 "another learner's work" someone-else
+sed -i 's|^EXPOSE 8081|EXPOSE 8081 8082|' fees-desk/api/Dockerfile
+(cd fees-desk; docker compose build) >"$t/compose.log" 2>&1
+expect 6 "image rebuilt, old container still running"
+fresh; (cd fees-desk; docker compose build --no-cache web) >"$t/compose.log" 2>&1; redo
+expect 10 "rebuilt again without any change"
 sed -i '/^USER/d' fees-desk/worker/Dockerfile; redo
 expect 8 "worker still runs as root"
 fresh; cp "$here"/../lab05-1/solution/api/Dockerfile fees-desk/api/; redo

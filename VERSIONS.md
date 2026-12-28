@@ -14,4 +14,6 @@
 
 Corrections and updates are recorded here, newest first:
 
+- 28 December 2026: the checker for Laboratory 5.2 no longer accepts a container
+  that runs an older image. If its first check fails, run `docker compose up -d`.
 - 28 December 2026: first draft.
