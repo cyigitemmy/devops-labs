@@ -1,4 +1,4 @@
-$ ../lab05-1/check.sh ada-dev
+$ ../lab08-1/check.sh ada-dev
 PASS  [2]  all five services are running
 PASS  [2]  api, db and queue report that they are healthy
 PASS  [1]  the page shows your own school code, SCH-3559

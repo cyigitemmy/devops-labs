@@ -1,0 +1,7 @@
+$ sudo nft list ruleset
+table inet clinic {
+    chain input {
+        type filter hook input priority filter; policy accept;
+        tcp dport 8105 drop
+    }
+}

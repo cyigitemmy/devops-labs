@@ -1,0 +1,8 @@
+$ ../lab05-2/check.sh ada-dev
+PASS  [2]  feature/late-fee is merged into main
+PASS  [2]  the merge is recorded as a merge commit
+PASS  [2]  no conflict markers are left in fees.conf
+PASS  [2]  both changes were kept, with your own fee
+PASS  [1]  the merge was committed by ada-dev
+PASS  [1]  the working tree is clean
+Score 10/10   commit 737f99b   2026-12-29

@@ -1,0 +1,18 @@
+$ curl -s http://127.0.0.1:8090/health; echo $?
+7
+$ systemctl is-active noticeboard
+activating
+$ sudo journalctl -u noticeboard -n 4 --no-pager -o cat
+Started noticeboard.service - School noticeboard.
+/usr/bin/python3: can't open file '/opt/noticeboard/current/app.py':
+  [Errno 13] Permission denied
+noticeboard.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+noticeboard.service: Failed with result 'exit-code'.
+$ namei -l /opt/noticeboard/current/app.py
+f: /opt/noticeboard/current/app.py
+drwxr-xr-x root root /
+drwxr-xr-x root root opt
+drwxr-xr-x root root noticeboard
+lrwxrwxrwx root root current -> releases/1.0
+drwx------ root root   releases
+                        1.0 - Permission denied

@@ -1,0 +1,3 @@
+$ ../lab05-1/start.sh ada-dev
+Your portfolio is in devops-portfolio. It holds 6 earlier files.
+Never publish .env (a pretend password) or monitor.log.

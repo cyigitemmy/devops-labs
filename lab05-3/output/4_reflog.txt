@@ -1,0 +1,2 @@
+$ git reflog | grep signature
+01943eb HEAD@{10}: commit: Add the signature

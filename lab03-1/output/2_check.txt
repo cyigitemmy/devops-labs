@@ -1,0 +1,8 @@
+$ ../lab03-1/check.sh ada-dev
+PASS  [2]  six valid subnets inside 10.182.16.0/20
+PASS  [2]  no two subnets overlap
+PASS  [2]  every subnet is large enough
+PASS  [1]  no subnet is larger than it needs to be
+PASS  [2]  each default route fits its purpose
+PASS  [1]  the three questions are right
+Score 10/10   ada-dev   2026-12-29

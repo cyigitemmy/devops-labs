@@ -1,0 +1,3 @@
+$ ssh noticeboard-server sudo -n systemctl restart noticeboard.service
+$ ssh noticeboard-server sudo -n cat /etc/noticeboard/staff-token
+sudo: I'm sorry deployer. I'm afraid I can't do that

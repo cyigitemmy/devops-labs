@@ -1,0 +1,5 @@
+$ grep -n old-db etc/portal.conf
+1:# School portal. Moved from old-db to db1 in 2024.
+3:db_host=old-db.school.test
+5:report_db=old-db.school.test:5432/reports
+6:backup_from=old-db.school.test

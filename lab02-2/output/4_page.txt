@@ -1,0 +1,13 @@
+$ curl -s http://127.0.0.1:8090/
+<h1>School Notices (SCH-3559)</h1>
+<ul>
+<li>Welcome to the new term. Classes begin on Monday at 8 a.m.
+</li>
+<li>The library is open until 6 p.m. on weekdays.
+</li>
+</ul>
+<p>Version 1.0</p>
+$ curl -s http://127.0.0.1:8090/health
+{"status": "ok", "version": "1.0", "notices": 2}
+$ curl -s http://127.0.0.1:8090/visits
+{"error": "staff only"}

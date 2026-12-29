@@ -1,0 +1,10 @@
+$ ../lab04-1/start.sh ada-dev
+The settings are in monitor/monitor.conf.
+$ cat monitor/monitor.conf
+# Settings for monitor.sh. All limits are percentages.
+SERVER_NAME=SRV-3559
+DISK_LIMIT=80
+MEMORY_LIMIT=90
+LOAD_LIMIT=200
+SERVICES=systemd-journald noticeboard
+LOG_FILE=/home/ada/devops-labs/work/monitor/monitor.log

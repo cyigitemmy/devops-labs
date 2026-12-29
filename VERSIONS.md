@@ -4,16 +4,20 @@
 |---|---|---|
 | Ubuntu Server | 26.04 LTS (24.04 LTS also works) | Chapter 1 |
 | Oracle VirtualBox | 7.2.x | Chapter 1 |
-| Maven image | `maven:3.9-eclipse-temurin-21` | Chapter 5 |
-| Java runtime image | `eclipse-temurin:21-jre-alpine` | Chapter 5 |
-| Node.js image | `node:24-alpine` | Chapter 5 |
-| Python image | `python:3.13-slim` | Chapter 5 |
-| PostgreSQL image | `postgres:17-alpine` | Chapter 5 |
-| Redis image | `redis:8-alpine` | Chapter 5 |
-| Registry image | `registry:3` | Chapter 5 |
+| Git | 2.53 (2.43 on Ubuntu 24.04) | Chapter 5 |
+| Maven image | `maven:3.9-eclipse-temurin-21` | Chapter 8 |
+| Java runtime image | `eclipse-temurin:21-jre-alpine` | Chapter 8 |
+| Node.js image | `node:24-alpine` | Chapter 8 |
+| Python image | `python:3.13-slim` | Chapter 8 |
+| PostgreSQL image | `postgres:17-alpine` | Chapter 8 |
+| Redis image | `redis:8-alpine` | Chapter 8 |
+| Registry image | `registry:3` | Chapter 8 |
 
 Corrections and updates are recorded here, newest first:
 
-- 28 December 2026: the checker for Laboratory 5.2 no longer accepts a container
+- 29 December 2026: the book grew from 16 to 20 chapters, so folders were renamed:
+  `lab03-2` is now `lab05-2`, and `lab05-1` and `lab05-2` are now `lab08-1` and
+  `lab08-2`. Laboratories 2.1 to 5.1 and 5.3 were added.
+- 28 December 2026: the checker for Laboratory 8.2 no longer accepts a container
   that runs an older image. If its first check fails, run `docker compose up -d`.
 - 28 December 2026: first draft.

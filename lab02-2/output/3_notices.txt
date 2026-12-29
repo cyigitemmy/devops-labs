@@ -1,0 +1,9 @@
+$ ls -ld /srv/noticeboard
+drwxrwsr-x 2 root editors 4096 Dec 28 22:19 /srv/noticeboard
+$ cp noticeboard/notices/*.txt /srv/noticeboard/
+$ ls -l /srv/noticeboard
+total 8
+-rw-rw-r-- 1 ada editors 59 Dec 28 22:19 1-welcome.txt
+-rw-rw-r-- 1 ada editors 46 Dec 28 22:19 2-library.txt
+$ sudo -u noticeboard touch /srv/noticeboard/test.txt
+touch: cannot touch '/srv/noticeboard/test.txt': Permission denied

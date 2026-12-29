@@ -1,0 +1,20 @@
+$ systemctl is-active clinic-reception clinic-records
+inactive
+active
+$ ss -ltn | grep 81
+LISTEN 0      5          127.0.0.1:8120      0.0.0.0:*
+LISTEN 0      5          127.0.0.1:8103      0.0.0.0:*
+LISTEN 0      5          127.0.0.1:8105      0.0.0.0:*
+LISTEN 0      5          127.0.0.1:8104      0.0.0.0:*
+LISTEN 0      5          127.0.0.1:8106      0.0.0.0:*
+$ getent hosts billing.clinic.test
+192.0.2.10      billing.clinic.test
+$ curl -s http://xray.clinic.test:8106/
+{"service": "xray", "error": "[Errno 2] No such file or directory:
+'/etc/clinic/date.txt'"}
+$ cat /etc/clinic/pharmacy.env
+NAME=pharmacy
+CODE=CLN-3559
+PORT=8120
+ADDRESS=127.0.0.1
+DATA=/etc/clinic/data.txt

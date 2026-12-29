@@ -1,0 +1,6 @@
+$ grep -c 500 logs/access.log
+358
+$ awk '$9 == 500' logs/access.log | wc -l
+66
+$ awk '$9 >= 500' logs/access.log | wc -l
+242

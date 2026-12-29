@@ -1,0 +1,11 @@
+$ ./monitor.sh monitor.conf; echo "exit status $?"
+OK    disk / 41%
+OK    memory 8%
+OK    load 31%
+OK    service systemd-journald
+OK    service noticeboard
+exit status 0
+$ sudo systemctl stop noticeboard
+$ ./monitor.sh -q monitor.conf; echo "exit status $?"
+ALERT service noticeboard is not running
+exit status 1

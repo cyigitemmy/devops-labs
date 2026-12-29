@@ -1,0 +1,2 @@
+$ ../lab05-2/start.sh ada-dev
+Repository ready in fees-lab. Your late fee is NGN 1059.

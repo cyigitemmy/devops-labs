@@ -1,2 +1,7 @@
-$ ./start.sh ada-dev
-Repository ready in fees-lab. Your late fee is NGN 1059.
+$ ../lab03-2/start.sh ada-dev
+Six services are installed. None of them works as it should.
+$ curl -sS -m 5 http://reception.clinic.test:8101/
+curl: (7) Failed to connect to reception.clinic.test port 8101 after 0 ms:
+Could not connect to server
+$ curl -sS -m 5 http://records.clinic.test:8105/
+curl: (28) Connection timed out after 5002 milliseconds

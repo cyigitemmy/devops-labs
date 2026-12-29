@@ -1,0 +1,8 @@
+$ sudo systemctl kill --signal=SIGKILL noticeboard
+$ sudo journalctl -u noticeboard -n 6 --no-pager -o cat
+noticeboard.service: Main process exited, code=killed, status=9/KILL
+noticeboard.service: Failed with result 'signal'.
+noticeboard.service: Scheduled restart job, restart counter is at 1.
+Starting noticeboard.service - School noticeboard...
+Started noticeboard.service - School noticeboard.
+noticeboard 1.0 listening on port 8090

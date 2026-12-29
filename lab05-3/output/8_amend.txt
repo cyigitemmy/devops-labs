@@ -1,0 +1,13 @@
+$ git commit --amend -m "Update the notes, last time"
+[main d5fbb9e] Update the notes, last time
+ Author: Lab Setup <setup@example.com>
+ Date: Thu Nov 5 05:00:00 2026 +0100
+ 1 file changed, 1 insertion(+)
+$ git push
+To /home/ada/devops-labs/work/rescue/server.git
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs to '/home/ada/devops-labs/work/rescue/server.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.

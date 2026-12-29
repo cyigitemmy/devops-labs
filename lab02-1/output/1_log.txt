@@ -1,0 +1,6 @@
+$ head -n 3 logs/access.log
+10.0.1.10 - - [16/Dec/2026:07:00:29 +0100] "GET /results HTTP/1.1" 200 5916
+10.0.1.10 - - [16/Dec/2026:07:00:33 +0100] "GET /timetable HTTP/1.1" 200 1557
+10.0.1.10 - - [16/Dec/2026:07:00:38 +0100] "GET /results HTTP/1.1" 200 6879
+$ wc -l logs/access.log
+1667 logs/access.log

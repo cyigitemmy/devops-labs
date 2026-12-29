@@ -25,9 +25,17 @@ Do your own work in the `work` folder. Git ignores it.
 |---|---|
 | `lab01-1` | 1.1 Preparing the lab machine |
 | `lab01-2` | 1.2 Measuring a delivery process |
-| `lab03-2` | 3.2 Resolving a merge conflict |
-| `lab05-1` | 5.1 Fees Desk with Docker Compose |
-| `lab05-2` | 5.2 Smaller, safer images in your own registry |
+| `lab02-1` | 2.1 Reading a server's files and logs |
+| `lab02-2` | 2.2 Users, permissions and services |
+| `lab03-1` | 3.1 A subnet plan |
+| `lab03-2` | 3.2 Six broken connections |
+| `lab04-1` | 4.1 A health monitor |
+| `lab04-2` | 4.2 A safe deployment script over SSH |
+| `lab05-1` | 5.1 Branches, pull requests and a protected main |
+| `lab05-2` | 5.2 Resolving a merge conflict |
+| `lab05-3` | 5.3 Six Git rescues |
+| `lab08-1` | 8.1 Fees Desk with Docker Compose |
+| `lab08-2` | 8.2 Smaller, safer images in your own registry |
 | `fees-desk` | Source code of the sample application |
 
 | File | Purpose |
@@ -35,6 +43,7 @@ Do your own work in the `work` folder. Git ignores it.
 | `start.sh` | Creates your starting files |
 | `check.sh` | Checks your finished work and gives a score out of 10 |
 | `test_*.sh` | The author's tests of the laboratory; learners do not need them |
+| `author/` | Shared parts of the author's tests |
 | `solution/` | A model answer. Try the laboratory first |
 
 ## If you are stuck

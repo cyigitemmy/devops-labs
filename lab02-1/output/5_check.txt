@@ -1,0 +1,11 @@
+$ ../lab02-1/check.sh ada-dev
+PASS  [1]  number of requests
+PASS  [1]  busiest address
+PASS  [1]  hour with the most server errors
+PASS  [1]  bytes sent in successful answers
+PASS  [2]  server errors in all three logs
+PASS  [1]  largest file, including hidden ones
+PASS  [1]  file that everyone can change
+PASS  [1]  portal.conf uses the new database, comment kept
+PASS  [1]  logs.tar.gz holds an exact copy of the logs
+Score 10/10   ada-dev   2026-12-29

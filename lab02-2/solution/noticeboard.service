@@ -1,0 +1,24 @@
+[Unit]
+Description=School noticeboard
+After=network.target
+# Keep trying after repeated crashes
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+User=noticeboard
+EnvironmentFile=/etc/noticeboard/settings.env
+LoadCredential=staff-token:/etc/noticeboard/staff-token
+StateDirectory=noticeboard
+ExecStart=/usr/bin/python3 /opt/noticeboard/current/app.py
+Restart=on-failure
+RestartSec=2
+
+# Limit the damage if the program is ever taken over
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

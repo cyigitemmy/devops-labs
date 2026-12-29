@@ -1,0 +1,10 @@
+$ ./deploy.sh 1.0
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@         WARNING: UNPROTECTED PRIVATE KEY FILE!          @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+Permissions 0644 for '/home/ada/.ssh/deploy_key' are too open.
+It is required that your private key files are NOT accessible by others.
+This private key will be ignored.
+Load key "/home/ada/.ssh/deploy_key": bad permissions
+deployer@127.0.0.1: Permission denied (publickey,password).
+ERROR: cannot read noticeboard-server

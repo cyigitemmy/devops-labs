@@ -1,0 +1,12 @@
+$ ls -l /opt/noticeboard /etc/noticeboard
+/etc/noticeboard:
+total 8
+-rw-r--r-- 1 root root 31 Dec 28 22:19 settings.env
+-rw------- 1 root root 33 Dec 28 22:19 staff-token
+
+/opt/noticeboard:
+total 4
+lrwxrwxrwx 1 root root   12 Dec 28 22:19 current -> releases/1.0
+drwxr-xr-x 3 root root 4096 Dec 28 22:19 releases
+$ cat /etc/noticeboard/staff-token
+cat: /etc/noticeboard/staff-token: Permission denied

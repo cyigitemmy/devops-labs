@@ -1,0 +1,5 @@
+Host noticeboard-server
+  HostName 127.0.0.1
+  User deployer
+  IdentityFile ~/.ssh/deploy_key
+  IdentitiesOnly yes

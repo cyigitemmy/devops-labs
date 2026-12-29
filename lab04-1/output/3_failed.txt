@@ -1,0 +1,11 @@
+$ sudo systemctl start monitor.service
+Job for monitor.service failed because the control process exited with
+error code.
+$ systemctl --failed --no-legend
+● monitor.service   loaded failed failed Health monitor
+$ sudo journalctl -u monitor -n 5 --no-pager -o cat
+Starting monitor.service - Health monitor...
+ALERT service noticeboard is not running
+monitor.service: Main process exited, code=exited, status=1/FAILURE
+monitor.service: Failed with result 'exit-code'.
+Failed to start monitor.service - Health monitor.

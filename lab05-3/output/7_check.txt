@@ -1,0 +1,8 @@
+$ ../lab05-3/check.sh ada-dev
+PASS  [2]  the commit that broke total.sh is named
+PASS  [2]  it is undone, and published history is intact
+PASS  [2]  the deleted branch report is back
+PASS  [2]  fees-page is one clean commit on top of main
+PASS  [1]  main has the time limit, and nothing else, from old-release
+PASS  [1]  main has the stashed opening hours
+Score 10/10   ada-dev   2026-12-29

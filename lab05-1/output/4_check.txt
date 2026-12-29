@@ -1,0 +1,10 @@
+$ ../lab05-1/check.sh ada-dev ada-dev
+Reading https://github.com/ada-dev/devops-portfolio ...
+PASS  [1]  the repository is public, and is yours (PF-3559)
+PASS  [2]  main is protected
+PASS  [2]  a change reached main through a pull request
+PASS  [1]  that pull request has two or more well-named commits
+PASS  [1]  .gitignore keeps out .env and log files
+PASS  [2]  the pretend password is in no commit at all
+PASS  [1]  main carries the annotated tag v1.0.0
+Score 10/10   ada-dev   2026-12-29

@@ -1,59 +1,37 @@
 #!/usr/bin/env bash
-# Laboratory 5.2: checks the improved images, the registry and the running
-# application. It changes nothing.
+# Laboratory 5.2: checks the finished repository. It changes nothing.
 # Usage: ./check.sh <username> [folder]
 set -uo pipefail
 user=${1:?Usage: ./check.sh <username> [folder]}
-dir=${2:-fees-desk}
-number=$(printf '%s' "$user" | cksum | cut -d' ' -f1)
-code=$(printf 'SCH-%04d' $((number % 10000)))
+dir=${2:-fees-lab}
+fee=$(( 1000 + $(printf '%s' "$user" | cksum | cut -d' ' -f1) % 900 ))
 score=0
-cd "$dir" 2>/dev/null || { echo "No folder called $dir"; exit 2; }
-docker compose config -q 2>/dev/null || {
-  echo "No valid compose.yaml in $dir. Run: docker compose config"; exit 2; }
+g() { git -C "$dir" "$@" 2>/dev/null; }
+g rev-parse --verify -q main >/dev/null || {
+  echo "No lab repository in $dir"; exit 2; }
+g show feature/late-fee:fees.conf | grep -qx "late_fee=$fee" || {
+  echo "This repository was not created for $user. Score 0/10"; exit 2; }
 
-check() {  # check <points> <description> <command...>
-  local points=$1 text=$2; shift 2
-  if "$@"; then score=$((score + points)); echo "PASS  [$points]  $text"
-  else echo "FAIL  [0/$points]  $text"; fi
+check() {  # check <marks> <description> <command...>
+  local marks=$1 text=$2; shift 2
+  if "$@"; then score=$((score + marks)); echo "PASS  [$marks]  $text"
+  else echo "FAIL  [0/$marks]  $text"; fi
 }
-each() {  # each <function>: the function must succeed for all three services
-  local s; for s in web api worker; do "$1" "$s" || return 1; done; }
-image()       { echo "localhost:5000/fees-$1:1.1.0"; }
-from_registry() {  # the right name, and not an older image of that name
-  local id want name; id=$(docker compose ps -q "$1") && [ -n "$id" ] &&
-  [ "$(docker inspect -f '{{.Config.Image}}' "$id")" = "$(image "$1")" ] &&
-  want=$(docker image inspect -f '{{.Id}}' "$(image "$1")" 2>/dev/null) &&
-  { [ "$(docker inspect -f '{{.Image}}' "$id")" = "$want" ] ||
-    { # An ID can differ when the content does not, so ask Compose:
-      # would "up -d" replace this container? A dry run changes nothing.
-      name=$(docker inspect -f '{{.Name}}' "$id")
-      ! grep -Eq "${name#/} +Recreate" <<<"$plan"; }; }; }
-in_registry() {
-  curl -s -m 5 "http://127.0.0.1:5000/v2/fees-$1/tags/list" |
-    grep -q '"1.1.0"'; }
-not_root() {
-  local id; id=$(docker compose exec -T "$1" id -u 2>/dev/null) &&
-  [ "$id" -gt 0 ]; }
-runtime_only() {
-  from_registry api && ! docker compose exec -T api sh -c \
-    'command -v mvn || command -v javac' >/dev/null 2>&1; }
-labelled() {
-  [ "$(docker image inspect -f '{{index .Config.Labels "school.code"}}' \
-    "$(image "$1")" 2>/dev/null)" = "$code" ]; }
-no_password() {
-  local secret text; secret=$(sed -n 's/^DB_PASSWORD=//p' .env)
-  text=$(docker image inspect "$(image "$1")" 2>/dev/null &&
-         docker history --no-trunc "$(image "$1")") || return 1
-  [ -n "$secret" ] && [[ $text != *"$secret"* ]]; }
+merged()     { g merge-base --is-ancestor feature/late-fee main; }
+two_parents(){ g rev-parse --verify -q 'main^2' >/dev/null; }
+no_markers() { merged &&
+  ! g show main:fees.conf | grep -qE "^(<<<<<<<|=======|>>>>>>>)"; }
+both_kept()  { [ "$(g show main:fees.conf)" = "$(printf \
+  'currency=NGN\ntuition=85000\nlate_fee=%s\ngrace_days=14' "$fee")" ]; }
+own_work()   { [ "$(g log -1 --format=%an main)" = "$user" ]; }
+clean()      { merged && [ -z "$(git -C "$dir" status --porcelain 2>&1)" ]; }
 
-plan=$(docker compose up -d --dry-run 2>&1)
-check 2 "the running services use version 1.1.0 images" each from_registry
-check 2 "all three images are stored in your registry"  each in_registry
-check 2 "web, api and worker do not run as root"        each not_root
-check 2 "the api container has no build tools inside"   runtime_only
-check 1 "the images carry your own label, $code"     each labelled
-check 1 "the database password is not in any image"     each no_password
+check 2 "feature/late-fee is merged into main"      merged
+check 2 "the merge is recorded as a merge commit"   two_parents
+check 2 "no conflict markers are left in fees.conf" no_markers
+check 2 "both changes were kept, with your own fee" both_kept
+check 1 "the merge was committed by $user"        own_work
+check 1 "the working tree is clean"                 clean
 
-echo "Score $score/10   $user   $(date +%F)"
+echo "Score $score/10   commit $(g rev-parse --short main)   $(date +%F)"
 [ "$score" -eq 10 ]

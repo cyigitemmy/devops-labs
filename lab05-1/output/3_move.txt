@@ -1,0 +1,7 @@
+$ git switch -c describe-work
+Switched to a new branch 'describe-work'
+$ git branch -f main origin/main
+branch 'main' set up to track 'origin/main'.
+$ git log --oneline --all --graph
+* 3822ed4 List the health monitor in the README
+* 8137938 Publish my work from Chapters 1 to 4

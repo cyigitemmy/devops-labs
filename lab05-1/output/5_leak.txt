@@ -1,0 +1,6 @@
+$ git ls-files .env
+$ git log --oneline -S "PORTFOLIO_TOKEN"
+0b6424f Remove the settings again
+c3baca5 Add the settings
+$ git show HEAD~1:.env
+PORTFOLIO_TOKEN=pf_5c8562d0cc751ac623210b9a

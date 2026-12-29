@@ -1,0 +1,17 @@
+$ git bisect start
+status: waiting for both good and bad commits
+$ git bisect bad
+status: waiting for good commit(s), bad commit known
+$ git bisect good $(git rev-list --max-parents=0 HEAD)
+Bisecting: 19 revisions left to test after this (roughly 4 steps)
+[0f7a509928c445d5379100bad77f2ce45104e734] Update the notes (20)
+$ git bisect run ./test.sh
+running './test.sh'
+Bisecting: 9 revisions left to test after this (roughly 3 steps)
+...
+6a2074d13edcecdd827730e9658a5747aea4d2bf is the first bad commit
+commit 6a2074d13edcecdd827730e9658a5747aea4d2bf
+Author: Lab Setup <setup@example.com>
+Date:   Wed Nov 4 00:30:00 2026 +0100
+
+    Tidy the script

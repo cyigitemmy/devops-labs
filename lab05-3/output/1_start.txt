@@ -1,0 +1,13 @@
+$ ../lab05-3/start.sh ada-dev
+The damaged repository is in rescue/portal.
+$ cd rescue/portal
+$ ./total.sh
+2659
+$ ./test.sh; echo "exit status $?"
+exit status 1
+$ git branch
+  fees-page
+* main
+  old-release
+$ git stash list
+stash@{0}: On main: new opening hours

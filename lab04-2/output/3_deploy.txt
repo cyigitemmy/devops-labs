@@ -1,0 +1,12 @@
+$ ./deploy.sh 1.1; echo "exit status $?"
+Switching from 1.0 to 1.1 ...
+Release 1.1 is live and healthy.
+exit status 0
+$ ./deploy.sh 1.2; echo "exit status $?"
+Switching from 1.1 to 1.2 ...
+Release 1.2 is not healthy. Returning to 1.1 ...
+ERROR: release 1.2 was not deployed; 1.1 is live again
+exit status 1
+$ ./deploy.sh 1.3; echo "exit status $?"
+ERROR: there is no release 1.3
+exit status 1

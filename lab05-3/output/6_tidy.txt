@@ -1,0 +1,19 @@
+$ git switch fees-page
+Switched to branch 'fees-page'
+$ git log --oneline main..fees-page
+53a1fe5 fix
+5a97a72 wip 2
+fa032aa wip
+$ git reset --soft $(git merge-base main fees-page)
+$ git status --short
+A  page.html
+$ git commit -m "Add the page that explains the fees"
+[fees-page 670c14f] Add the page that explains the fees
+ 1 file changed, 3 insertions(+)
+ create mode 100644 page.html
+$ git rebase main
+Successfully rebased and updated refs/heads/fees-page.
+$ git log --oneline -3
+f12aacf Add the page that explains the fees
+e6d464c Add the new opening hours
+c7b96c9 Raise the time limit for slow networks

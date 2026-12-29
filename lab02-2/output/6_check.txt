@@ -1,0 +1,10 @@
+$ ../lab02-2/check.sh ada-dev
+PASS  [1]  noticeboard is a system account that nobody can log in to
+PASS  [2]  the service is running as that account
+PASS  [1]  it starts when the machine starts
+PASS  [1]  it restarts after a crash
+PASS  [1]  the page shows your own code, SCH-3559
+PASS  [2]  the service cannot change its own program
+PASS  [1]  only root can read the staff token file
+PASS  [1]  editors, including you, can add notices
+Score 10/10   ada-dev   2026-12-28

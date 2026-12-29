@@ -1,0 +1,18 @@
+$ git status --short
+?? .env
+?? README.md
+?? delivery/
+?? deploy/
+?? evidence/
+?? monitor.log
+?? monitor/
+?? network/
+$ printf '.env\n*.log\n' > .gitignore
+$ git status --short
+?? .gitignore
+?? README.md
+?? delivery/
+?? deploy/
+?? evidence/
+?? monitor/
+?? network/

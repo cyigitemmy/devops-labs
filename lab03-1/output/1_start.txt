@@ -1,0 +1,10 @@
+$ ../lab03-1/start.sh ada-dev
+Your network plan starts in the folder network.
+$ cat network/needs.csv
+subnet,machines
+web-a,64
+web-b,64
+app-a,415
+app-b,415
+data-a,24
+data-b,24

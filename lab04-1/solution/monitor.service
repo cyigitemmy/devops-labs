@@ -1,0 +1,8 @@
+[Unit]
+Description=Health monitor
+
+[Service]
+Type=oneshot
+User=USERNAME
+ExecStart=/home/USERNAME/devops-labs/work/monitor/monitor.sh -q \
+  /home/USERNAME/devops-labs/work/monitor/monitor.conf

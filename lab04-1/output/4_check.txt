@@ -1,0 +1,10 @@
+$ ../lab04-1/check.sh ada-dev
+PASS  [1]  a healthy machine: all OK, exit status 0
+PASS  [2]  a full disk: ALERT, exit status 1
+PASS  [1]  memory above the limit: ALERT
+PASS  [1]  a stopped service: ALERT, and the rest checked
+PASS  [2]  missing or wrong settings: exit status 2
+PASS  [1]  settings are read, and never run
+PASS  [1]  each run adds one line to the log
+PASS  [1]  it runs on a schedule, with your own settings
+Score 10/10   ada-dev   2026-12-29

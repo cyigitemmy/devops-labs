@@ -1,0 +1,7 @@
+$ ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+256 SHA256:/GsdaCGw9b6tcJn6nzF05qJmIsk17mMTNmdomqPY+C8 root@devops-lab (ED25519)
+$ ssh noticeboard-server
+The authenticity of host '127.0.0.1 (127.0.0.1)' can't be established.
+ED25519 key fingerprint is: SHA256:/GsdaCGw9b6tcJn6nzF05qJmIsk17mMTNmdomqPY+C8
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes

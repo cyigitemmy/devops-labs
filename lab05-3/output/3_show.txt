@@ -1,0 +1,15 @@
+$ git show --format=short 6a2074d
+commit 6a2074d13edcecdd827730e9658a5747aea4d2bf
+Author: Lab Setup <setup@example.com>
+
+    Tidy the script
+
+diff --git a/total.sh b/total.sh
+index 0d32e7b..a66afa2 100755
+--- a/total.sh
++++ b/total.sh
+@@ -1,3 +1,3 @@
+ #!/usr/bin/env bash
+ # Prints the total of all fees.
+-awk -F, '{sum += $2} END {print sum}' fees.csv
++awk -F, 'NR > 1 {sum += $2} END {print sum}' fees.csv

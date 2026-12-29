@@ -1,0 +1,10 @@
+$ ../lab04-2/check.sh ada-dev
+Running your deploy.sh. This can take a minute.
+PASS  [1]  the key opens the deployer account, with no password
+PASS  [1]  only you can read the private key
+PASS  [1]  deployer cannot act as administrator
+PASS  [2]  your script put a new release live
+PASS  [1]  a missing release is refused, and nothing changes
+PASS  [2]  a broken release is reported as an error
+PASS  [2]  the previous release is live again after it
+Score 10/10   ada-dev   2026-12-28
