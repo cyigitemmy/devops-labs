@@ -1,0 +1,12 @@
+[
+  {
+    "ami_id": "ami-0123456789abcdef0",
+    "name": "ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261201",
+    "description": "Training image: there is no real machine behind it",
+    "owner_id": "099720109477",
+    "public": true, "virtualization_type": "hvm", "architecture": "x86_64",
+    "state": "available", "platform": null, "image_type": "machine",
+    "hypervisor": "xen", "root_device_name": "/dev/sda1",
+    "root_device_type": "ebs", "sriov": "simple", "creation_date": "2026-12-01T00:00:00.000Z"
+  }
+]

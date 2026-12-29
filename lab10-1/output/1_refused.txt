@@ -1,0 +1,7 @@
+$ ../../lab10-1/as.sh fees-reader aws s3 cp s3://$BUCKET/staff/salaries.csv -
+download failed: ... An error occurred (403) when calling the HeadObject
+operation: Forbidden
+$ ../../lab10-1/as.sh fees-reader \
+    aws s3 rm s3://$BUCKET/receipts/RCT-000001.txt
+delete failed: ... An error occurred (AccessDenied) when calling the
+DeleteObject operation: Access Denied

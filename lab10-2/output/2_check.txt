@@ -1,0 +1,9 @@
+$ ../lab10-2/check.sh ada-dev
+PASS  [1]  your VPC has the range 10.179.0.0/16
+PASS  [2]  four subnets of /24 lie in two zones, public and private in each
+PASS  [2]  only the two public subnets lead to the internet
+PASS  [1]  web: port 80 for everybody, port 22 for one address only
+PASS  [1]  database: port 5432, and only for the web group
+PASS  [1]  the web server is public, the database server is not
+PASS  [2]  both servers demand IMDSv2, and their disks are encrypted
+Score 10/10   ada-dev

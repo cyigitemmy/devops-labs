@@ -1,0 +1,16 @@
+$ ../lab10-2/cleanup.sh ada-dev
+This deletes, for ever, in the region eu-north-1:
+  servers and their disks: i-7651914db143bfe3c	i-869be287bbf0974e7
+  networks:                vpc-4dac727712041b962
+Waiting until the servers are gone (one or two minutes) ...
+deleted sg-44ff0e2175bdd29e3
+deleted sg-8b7f558616c233690
+deleted subnet-4a039fbfd6bc22ad3
+deleted subnet-e910252f187144d13
+deleted subnet-907663781e42117f9
+deleted subnet-39ae6d7a7598bd882
+deleted rtb-64d4e1922200dc8b3
+deleted igw-101877b9a0539df9b
+deleted vpc-4dac727712041b962
+deleted key fees
+Nothing of ada-dev is left in this region.

@@ -43,6 +43,8 @@ Do your own work in the `work` folder. Git ignores it.
 | `lab09-1` | 9.1 A first pipeline as code |
 | `lab09-2` | 9.2 Pull requests, a gate and one version per change |
 | `lab09-3` | 9.3 A quality gate with SonarQube |
+| `lab10-1` | 10.1 Accounts and least privilege (AWS, or a training cloud without an account) |
+| `lab10-2` | 10.2 A private network and a server (AWS, or the training cloud) |
 | `fees-desk` | Source code of the sample application |
 
 | File | Purpose |

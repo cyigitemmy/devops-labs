@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false          # one red part must not hide the others
       matrix:
-        part: ["lab0[1-6]*", "lab0[78]*", "lab09*"]
+        part: ["lab0[1-6]*", "lab0[78]*", "lab09*", "lab10*"]
     steps:
       # Plain Git is used here, so no outside action has to be trusted.
       - name: Get the files

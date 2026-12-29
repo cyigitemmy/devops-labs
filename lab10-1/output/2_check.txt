@@ -1,0 +1,10 @@
+$ ../lab10-1/check.sh ada-dev
+PASS  [1]  a monthly budget warns you by e-mail
+PASS  [1]  the bucket fees-receipts-3559-123456789012 exists
+PASS  [1]  the bucket is closed to the public
+PASS  [1]  the bucket keeps old versions
+PASS  [2]  fees-reader may read receipts, and nothing else
+PASS  [2]  fees-publisher may add receipts, and nothing else
+PASS  [1]  only your own account may take the two roles
+PASS  [1]  tried: the reader sees a receipt, but no salaries
+Score 10/10   ada-dev   2026-12-29
