@@ -17,13 +17,17 @@ expect() {  # expect <laboratory> <score> <case> [username]
   if [ "${got:-none}" = "$2" ]; then echo "ok    9.$1 $3: $got/10"
   else echo "WRONG 9.$1 $3: ${got:-none}, expected $2"; echo "$out"; bad=1; fi; }
 say() { if [ "$1" = "$2" ]; then echo "ok    $3"; else echo "WRONG $3: $2, expected $1"; bad=1; fi; }
-stop() { echo "WRONG $1"; jenkins computer/lab-vm/logText/progressiveText 2>/dev/null | tr -d '\0' | grep -v "^[[:space:]]*at " | tail -n 15 | cut -c1-200; dc ps -a; dc logs --tail 30 | cut -c1-200; exit 1; }
+trap 'exit 1' USR1   # stop may be called inside $( ), where exit is not enough
+stop() { exec >&2; echo "WRONG $1"
+  jenkins job/fees/indexing/consoleText 2>/dev/null | grep -v "^[[:space:]]*at " | tail -n 8 | cut -c1-200
+  jenkins computer/lab-vm/logText/progressiveText 2>/dev/null | tr -d '\0' | grep -v "^[[:space:]]*at " | tail -n 15 | cut -c1-200; dc ps -a; dc logs --tail 30 | cut -c1-200; kill -USR1 $$; exit 1; }
 dc() { (cd "$t/ci" && docker compose -f compose.yaml $([ -e sonar.yaml ] && echo '-f sonar.yaml') "$@"); }
 until_ok() { local n; for ((n = 0; n < $1; n += 3)); do "${@:2}" >/dev/null 2>&1 && return 0; sleep 3; done; return 1; }
 up() {
-  [ -z "${JENKINS_IMAGE:-}" ] || printf 'FROM %s\nCOPY jenkins.yaml /usr/share/jenkins/jenkins.yaml\n' "$JENKINS_IMAGE" |
-    docker build -q -t feesdesk-jenkins:1 -f - ci/jenkins >/dev/null || exit 1
-  dc up -d ${JENKINS_IMAGE:+--no-build} > up.log 2>&1 || { tail up.log; stop "the platform did not start"; }
+  # Without the plugins of the internet, but by the same way as everybody
+  [ -z "${JENKINS_IMAGE:-}" ] || printf 'FROM %s\nCOPY jenkins.yaml /usr/share/jenkins/jenkins.yaml\n' \
+    "$JENKINS_IMAGE" > ci/jenkins/Dockerfile
+  dc up -d --build > up.log 2>&1 || { tail up.log; stop "the platform did not start"; }
   until_ok 240 agent_online || stop "the agent did not come online"; }
 password() { cat ci/secrets/admin_password; }
 jenkins() { curl -gfsS -u "admin:$(password)" "http://jenkins:8088/$1"; }

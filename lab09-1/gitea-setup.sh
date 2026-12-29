@@ -26,6 +26,8 @@ result() {  # result <HTTP status> <what>
     *)       echo "FAILED with HTTP $1: $2" >&2; exit 1 ;;
   esac
 }
+for _ in {1..60}; do  # wait until Gitea is ready
+  curl --noproxy gitea -fs -o /dev/null http://gitea:3000/api/healthz && break; sleep 2; done
 account "$user" "$password" --admin
 account robot "$(cat secrets/robot_password)"
 result "$(ask -d '{"name": "fees-desk", "private": true, "default_branch": "main"}' \
