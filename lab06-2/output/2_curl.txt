@@ -1,0 +1,23 @@
+$ curl -s http://127.0.0.1:8600/v1/servers
+{
+  "error": "missing or wrong token"
+}
+$ source .env
+$ curl -s -H "Authorization: Bearer $REGISTER_TOKEN" \
+  http://127.0.0.1:8600/v1/servers | head -16
+{
+  "register": "REG-8762",
+  "date": "2026-12-29",
+  "servers": [
+    {
+      "name": "web-23",
+      "environment": "test",
+      "owner": "musa",
+      "last_backup": "2026-12-17"
+    },
+    {
+      "name": "db-18",
+      "environment": "production",
+      "owner": null,
+      "last_backup": "2026-12-22"
+    },

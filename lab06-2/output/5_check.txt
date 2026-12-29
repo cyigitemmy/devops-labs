@@ -1,0 +1,10 @@
+$ ../lab06-2/check.sh ada-dev
+PASS  [1]  report.json describes your own register
+PASS  [2]  it is right for a register it has never seen
+PASS  [2]  after a 503 it waits, asks again, and gets every server
+PASS  [1]  the token travels only in the Authorization header
+PASS  [1]  a wrong token: one request, a message, exit status 3
+PASS  [1]  a server that never answers: it gives up, with exit status 3
+PASS  [1]  exit status 1 with problems and 0 without; three or more tests pass
+PASS  [1]  the project is committed, without .venv and without the token
+Score 10/10   ada-dev   2026-12-29

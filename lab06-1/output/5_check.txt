@@ -1,0 +1,10 @@
+$ ../lab06-1/check.sh ada-dev
+PASS  [2]  the report for your own log is right
+PASS  [2]  it is right for a log it has never seen, and an empty one
+PASS  [1]  without --json, people can read it
+PASS  [1]  a missing file gives a message and exit status 2
+PASS  [1]  --max-errors decides the exit status
+PASS  [1]  your tests pass, and there are at least four
+PASS  [1]  your tests notice when the program is broken
+PASS  [1]  the program and tests are committed, without .venv
+Score 10/10   ada-dev   2026-12-29

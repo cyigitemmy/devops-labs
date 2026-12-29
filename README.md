@@ -34,6 +34,8 @@ Do your own work in the `work` folder. Git ignores it.
 | `lab05-1` | 5.1 Branches, pull requests and a protected main |
 | `lab05-2` | 5.2 Resolving a merge conflict |
 | `lab05-3` | 5.3 Six Git rescues |
+| `lab06-1` | 6.1 A log analyser with tests |
+| `lab06-2` | 6.2 A tool that talks to a web service |
 | `lab08-1` | 8.1 Fees Desk with Docker Compose |
 | `lab08-2` | 8.2 Smaller, safer images in your own registry |
 | `fees-desk` | Source code of the sample application |

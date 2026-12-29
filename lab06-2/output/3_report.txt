@@ -1,0 +1,26 @@
+$ register-report -v --output report.json; echo "exit status $?"
+2026-12-29 10:29:13,091 WARNING /v1/servers: status 503 (attempt 1 of 3)
+2026-12-29 10:29:16,098 INFO received 44 servers
+db-18      no owner
+db-27      old backup
+db-28      old backup
+db-43      no owner
+db-43      old backup
+db-44      never backed up
+mail-01    no owner
+mail-05    old backup
+mail-06    no owner
+mail-16    old backup
+mail-19    old backup
+mail-24    no owner
+mail-32    old backup
+web-12     no owner
+web-13     never backed up
+web-15     never backed up
+web-17     never backed up
+web-21     old backup
+web-23     old backup
+web-36     old backup
+web-41     old backup
+44 servers, 21 problems
+exit status 1

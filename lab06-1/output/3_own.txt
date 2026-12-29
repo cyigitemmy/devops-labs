@@ -1,0 +1,23 @@
+$ python analyse.py access.log
+Requests          571
+Damaged lines      29
+Visitors           40
+Server errors      32  (5.6%)
+Busiest hour       11
+    115  /login
+     93  /fees
+     88  /library
+$ python analyse.py access.log --max-errors 5; echo "exit status $?"
+Requests          571
+Damaged lines      29
+Visitors           40
+Server errors      32  (5.6%)
+Busiest hour       11
+    115  /login
+     93  /fees
+     88  /library
+More than 5.0% server errors
+exit status 1
+$ python analyse.py nothing.log; echo "exit status $?"
+Cannot read the log: [Errno 2] No such file or directory: 'nothing.log'
+exit status 2

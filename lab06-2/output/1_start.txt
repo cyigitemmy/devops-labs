@@ -1,0 +1,8 @@
+$ ../lab06-2/start.sh ada-dev
+Your project is in register. Your register is REG-8762.
+$ cat register/settings.yaml
+# Settings for register-report. No passwords here.
+register: REG-8762
+url: http://127.0.0.1:8600
+timeout: 5          # seconds to wait for an answer
+max_age_days: 7     # a backup may be this old

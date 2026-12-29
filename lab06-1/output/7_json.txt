@@ -1,0 +1,23 @@
+$ python analyse.py sample.log --json
+{
+  "requests": 4,
+  "damaged": 1,
+  "visitors": 3,
+  "server_errors": 1,
+  "error_percent": 25.0,
+  "busiest_hour": "08",
+  "top_paths": [
+    [
+      "/fees",
+      2
+    ],
+    [
+      "/",
+      1
+    ],
+    [
+      "/results",
+      1
+    ]
+  ]
+}

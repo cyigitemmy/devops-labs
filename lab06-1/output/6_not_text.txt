@@ -1,0 +1,13 @@
+$ python analyse.py access.log
+Traceback (most recent call last):
+  File "analyse.py", line 105, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "analyse.py", line 89, in main
+    report = summarise(log, options.top)
+  File "analyse.py", line 32, in summarise
+    for line in lines:
+                ^^^^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in
+  position 3298: invalid start byte

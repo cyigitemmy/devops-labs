@@ -1,0 +1,9 @@
+$ python analyse.py sample.log
+Requests            4
+Damaged lines       1
+Visitors            3
+Server errors       1  (25.0%)
+Busiest hour       08
+      2  /fees
+      1  /
+      1  /results

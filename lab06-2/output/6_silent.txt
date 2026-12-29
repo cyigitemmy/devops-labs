@@ -1,0 +1,5 @@
+$ register-report --settings silent.yaml
+2026-12-29 10:29:33,431 WARNING /v1/servers: ReadTimeout (attempt 1 of 3)
+2026-12-29 10:29:39,437 WARNING /v1/servers: ReadTimeout (attempt 2 of 3)
+2026-12-29 10:29:46,441 WARNING /v1/servers: ReadTimeout (attempt 3 of 3)
+The register did not answer: /v1/servers: gave up after 3 attempts
