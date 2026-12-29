@@ -7,6 +7,13 @@ here=$(cd "$(dirname "$0")" && pwd)
 [ -e ci ] && { echo "ci already exists. Move it away first."; exit 1; }
 host_key=/etc/ssh/ssh_host_ed25519_key.pub
 [ -r $host_key ] || { echo "The SSH server is missing: sudo apt install openssh-server"; exit 1; }
+java_version=$(java -XshowSettings:properties -version 2>&1 |
+  sed -n 's/.*java.specification.version = //p')
+[ "${java_version%%.*}" -ge 21 ] 2>/dev/null || {
+  echo "The Jenkins agent needs Java 21 or newer. Found: ${java_version:-none}."
+  echo "Install it: sudo apt install default-jdk"
+  echo "If an older Java stays in use, choose: sudo update-alternatives --config java"
+  exit 1; }
 number=$(printf '%s' "$user" | cksum | cut -d' ' -f1)
 
 # 1. The platform: Jenkins and Gitea, each password made on this machine

@@ -42,9 +42,12 @@ if [ -n "${GITHUB_ACTIONS:-}" ]; then  # Part 6 and Section 8.4 need the open In
   docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --severity HIGH,CRITICAL \
     --ignore-unfixed localhost:5000/fees-api:1.1.0 >"$t/scan.log" 2>&1 || echo "::warning::Trivy failed"
   tail -n 40 "$t/scan.log"; found=$(grep -m1 '^Total' "$t/scan.log")
-  build() { docker buildx build --platform linux/amd64,linux/arm64 -t localhost:5000/fees-worker:multi --push fees-desk/worker >"$t/multi.log" 2>&1; }
+  build() { docker buildx build "$@" --platform linux/amd64,linux/arm64 -t localhost:5000/fees-worker:multi --push fees-desk/worker >"$t/multi.log" 2>&1; }
   first="worked at once"; build || { first="needed the emulator: $(grep -m1 -o 'exec format error\|not supported' "$t/multi.log")"
-    docker run --privileged --rm tonistiigi/binfmt --install arm64 >/dev/null; build || { echo "::warning::multi-platform build failed"; tail "$t/multi.log"; }; }
+    docker run --privileged --rm tonistiigi/binfmt --install arm64 >/dev/null; build || {  # Docker before version 29 needs a builder of its own
+      first="$first, then a new builder"
+      docker buildx create --name multi --driver docker-container --driver-opt network=host >/dev/null
+      build --builder multi || { echo "::warning::multi-platform build failed"; tail "$t/multi.log"; }; }; }
   docker buildx imagetools inspect localhost:5000/fees-worker:multi | grep 'Platform: *linux'
   echo "::notice title=Chapter 8::Trivy: ${found:-nothing found}; the multi-platform build $first; Docker $(docker version -f '{{.Server.Version}}')"
 fi

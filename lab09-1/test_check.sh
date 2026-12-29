@@ -17,7 +17,7 @@ expect() {  # expect <laboratory> <score> <case> [username]
   if [ "${got:-none}" = "$2" ]; then echo "ok    9.$1 $3: $got/10"
   else echo "WRONG 9.$1 $3: ${got:-none}, expected $2"; echo "$out"; bad=1; fi; }
 say() { if [ "$1" = "$2" ]; then echo "ok    $3"; else echo "WRONG $3: $2, expected $1"; bad=1; fi; }
-stop() { echo "WRONG $1"; dc ps -a; dc logs --tail 30 | cut -c1-200; exit 1; }
+stop() { echo "WRONG $1"; jenkins computer/lab-vm/logText/progressiveText 2>/dev/null | tr -d '\0' | grep -v "^[[:space:]]*at " | tail -n 15 | cut -c1-200; dc ps -a; dc logs --tail 30 | cut -c1-200; exit 1; }
 dc() { (cd "$t/ci" && docker compose -f compose.yaml $([ -e sonar.yaml ] && echo '-f sonar.yaml') "$@"); }
 until_ok() { local n; for ((n = 0; n < $1; n += 3)); do "${@:2}" >/dev/null 2>&1 && return 0; sleep 3; done; return 1; }
 up() {
@@ -53,6 +53,8 @@ merge() { until_ok 60 gitea "/pulls/$1/merge" -d '{"Do": "merge"}' || stop "pull
 echo "== 9.1"
 docker run -d --name registry-test -p 127.0.0.1:5000:5000 registry:3 >/dev/null
 [ -z "${GITHUB_ACTIONS:-}" ] || sudo systemctl start ssh
+# The machines of GitHub use Java 17 unless we choose another one.
+[ -z "${JAVA_HOME_21_X64:-}" ] || sudo ln -sf "$JAVA_HOME_21_X64/bin/java" /usr/bin/java
 "$here/start.sh" "$u" || exit 1
 (cd ci && "$here/solution/agent.sh")
 up; echo "platform ready after $(($(date +%s) - begin)) s"
