@@ -1,0 +1,10 @@
+<!-- Maven reads the password from the environment. This file holds no secret. -->
+<settings>
+  <servers>
+    <server>
+      <id>fees</id>
+      <username>publisher</username>
+      <password>${env.PUBLISHER_PASSWORD}</password>
+    </server>
+  </servers>
+</settings>

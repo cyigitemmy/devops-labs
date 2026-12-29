@@ -1,0 +1,7 @@
+$ ../../lab07-1/compare.sh
+85000 naira, 46 days late: Java says 93500, Node.js says 95200
+85000 naira, 47 days late: Java says 93500, Node.js says 95200
+85000 naira, 48 days late: Java says 93500, Node.js says 95200
+85000 naira, 60 days late: Java says 93500, Node.js says 98600
+85000 naira, 90 days late: Java says 93500, Node.js says 105400
+5 of 15 answers are different.

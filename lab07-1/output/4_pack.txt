@@ -1,0 +1,9 @@
+$ npm pack --dry-run
+...
+npm notice === Tarball Contents ===
+npm notice 457B cli.js
+npm notice 518B fee-rules.js
+npm notice 44B  notes.txt
+npm notice 264B package.json
+npm notice 387B test/fee-rules.test.js
+...

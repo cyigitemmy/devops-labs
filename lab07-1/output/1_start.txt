@@ -1,0 +1,24 @@
+$ ../lab07-1/start.sh ada-dev
+Your project is in fee-rules. Read fee-rules/RULE.md first.
+Your first release is 1.2.0.
+$ cd fee-rules
+$ cat RULE.md
+# The rule for late payments
+
+- The first 10 days after the date are free (the days of grace).
+- After that, every **started** week adds 2 percent of the fee.
+- At most 5 weeks are counted.
+- Amounts are whole naira. Fractions are cut off.
+
+The first release for ada-dev is 1.2.0.
+$ git ls-files | grep -v RULE
+.gitignore
+java/pom.xml
+java/src/main/java/ng/feesdesk/FeeRules.java
+java/src/main/java/ng/feesdesk/Main.java
+java/src/test/java/ng/feesdesk/FeeRulesTest.java
+node/cli.js
+node/fee-rules.js
+node/notes.txt
+node/package.json
+node/test/fee-rules.test.js

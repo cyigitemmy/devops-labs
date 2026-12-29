@@ -7,6 +7,8 @@
 | Git | 2.53 (2.43 on Ubuntu 24.04) | Chapter 5 |
 | Python | 3.14 (3.12 on Ubuntu 24.04) | Chapter 6 |
 | pytest, requests, PyYAML | 9.2.0, 2.34.2, 6.0.5 | Chapter 6 |
+| Java, Maven, Node.js | 25, 3.9.12, 22 (21, 3.8.7, 18 on Ubuntu 24.04) | Chapter 7 |
+| Nexus Repository | 3.99.3-02 | Chapter 7 |
 | Maven image | `maven:3.9-eclipse-temurin-21` | Chapter 8 |
 | Java runtime image | `eclipse-temurin:21-jre-alpine` | Chapter 8 |
 | Node.js image | `node:24-alpine` | Chapter 8 |
@@ -19,7 +21,7 @@ Corrections and updates are recorded here, newest first:
 
 - 29 December 2026: the book grew from 16 to 20 chapters, so folders were renamed:
   `lab03-2` is now `lab05-2`, and `lab05-1` and `lab05-2` are now `lab08-1` and
-  `lab08-2`. Laboratories 2.1 to 5.1, 5.3, 6.1 and 6.2 were added.
+  `lab08-2`. Laboratories 2.1 to 5.1, 5.3, 6.1, 6.2, 7.1 and 7.2 were added.
 - 28 December 2026: the checker for Laboratory 8.2 no longer accepts a container
   that runs an older image. If its first check fails, run `docker compose up -d`.
 - 28 December 2026: first draft.

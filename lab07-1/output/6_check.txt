@@ -1,0 +1,10 @@
+$ ../lab07-1/check.sh ada-dev
+PASS  [2]  the Java package follows the rule
+PASS  [2]  the Node.js package follows the rule
+PASS  [1]  both packages say that they are version 1.2.0
+PASS  [1]  SHA256SUMS lists both packages, and is right
+PASS  [1]  the Node.js package holds only what users need
+PASS  [1]  at the tag v1.2.0, 4 Java and 3 Node.js tests pass
+PASS  [1]  the tag builds exactly the same Java package
+PASS  [1]  the tag builds exactly the same Node.js package
+Score 10/10   ada-dev   2026-12-29

@@ -1,0 +1,12 @@
+$ ls -l release
+total 12
+-rw-rw-r-- 1 ada ada  181 Dec 29 13:45 SHA256SUMS
+-rw-rw-r-- 1 ada ada 3438 Dec 29 13:45 fee-rules-1.2.0.jar
+-rw-rw-r-- 1 ada ada  829 Dec 29 13:45 feesdesk-fee-rules-1.2.0.tgz
+$ cat release/SHA256SUMS
+dcab53390dac7963...  fee-rules-1.2.0.jar
+5e34cf4dd397de8a...  feesdesk-fee-rules-1.2.0.tgz
+$ java -jar release/fee-rules-1.2.0.jar 85000 20
+88400
+$ java -jar release/fee-rules-1.2.0.jar --version
+1.2.0

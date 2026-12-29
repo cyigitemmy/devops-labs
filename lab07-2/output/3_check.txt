@@ -1,0 +1,10 @@
+$ ../lab07-2/check.sh ada-dev
+PASS  [1]  Nexus is reachable only from this machine, and is not root
+PASS  [1]  without a password, nobody can download
+PASS  [2]  fees-maven holds the jar and the pom of version 1.2.0
+PASS  [2]  fees-npm holds the Node.js package of version 1.2.0
+PASS  [1]  the user reader can download, but not upload
+PASS  [1]  a published version cannot be replaced
+PASS  [1]  the user publisher has no administrator rights
+PASS  [1]  no password is in Git, and nexus.env is private
+Score 10/10   ada-dev   2026-12-29

@@ -1,0 +1,7 @@
+$ ../lab07-2/configure.sh
+created: repository fees-maven
+created: repository fees-npm
+created: role fees-reader
+created: role fees-publisher
+created: user reader
+created: user publisher

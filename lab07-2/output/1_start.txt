@@ -1,0 +1,4 @@
+$ ../lab07-2/start.sh
+nexus.env was written. Only you can read it. Never commit it.
+$ ls -l nexus.env
+-rw------- 1 ada ada 185 Dec 29 13:45 nexus.env
