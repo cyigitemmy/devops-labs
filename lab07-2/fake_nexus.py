@@ -69,7 +69,7 @@ class Fake(BaseHTTPRequestHandler):
                 rest = f"{rest.split('/-/')[0]}/-/{file.split('/')[-1]}"
                 body = base64.b64decode(part["data"])
         if once and (repo, rest) in files and "maven-metadata" not in rest:
-            return self.reply(400, b"Repository does not allow updating assets")
+            return self.reply(409, b"cannot be updated as asset already exists and redeploy is not allowed")
         files[repo, rest] = body
         self.reply(201)
 

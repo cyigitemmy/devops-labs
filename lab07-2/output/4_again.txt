@@ -1,0 +1,2 @@
+status: 409 fees-maven/ng/feesdesk/fee-rules/1.2.0/fee-rules-1.2.0.jar
+cannot be updated as asset already exists and redeploy is not allowed

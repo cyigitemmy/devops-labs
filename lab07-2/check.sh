@@ -57,8 +57,8 @@ there() { [ "$(ask reader "$jar")" = 200 ] &&
   cmp -s "$t/answer" "$dir/release/fee-rules-$version.jar"; }
 reader_cannot_write() { there &&
   [ "$(ask reader -T "$dir/release/fee-rules-$version.jar" "$jar")" = 403 ]; }
-no_replacement() { there &&
-  [ "$(ask publisher -T "$dir/release/fee-rules-$version.jar" "$jar")" = 400 ]; }
+no_replacement() { there &&  # Nexus 3.99 answers 409; 400 is a refusal too
+  [[ $(ask publisher -T "$dir/release/fee-rules-$version.jar" "$jar") = 40[09] ]]; }
 not_admin() { [ "$(ask publisher "$jar")" = 200 ] &&
   [ "$(ask publisher "$NEXUS_URL/service/rest/v1/security/users")" = 403 ]; }
 no_password() {
