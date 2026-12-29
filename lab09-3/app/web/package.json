@@ -1,0 +1,10 @@
+{
+  "name": "fees-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-reporter=junit --test-reporter-destination=report.xml --test-reporter=spec --test-reporter-destination=stdout",
+    "test:gate": "npm test -- --experimental-test-coverage --test-coverage-lines=90 --test-coverage-exclude=*.test.js --test-reporter=lcov --test-reporter-destination=lcov.info"
+  }
+}

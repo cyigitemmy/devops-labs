@@ -1,0 +1,48 @@
+# Jenkins reads this file when it starts (Configuration as Code).
+jenkins:
+  numExecutors: 0                 # nothing is built on the controller
+  noUsageStatistics: true         # send nothing to the makers of Jenkins
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "${admin_password}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  nodes:
+    - permanent:
+        name: lab-vm
+        labelString: docker
+        numExecutors: 1
+        remoteFS: /home/jenkins/agent
+        launcher:
+          ssh:
+            host: lab-vm
+            port: 22
+            credentialsId: agent-key
+            sshHostKeyVerificationStrategy:
+              manuallyProvidedKeyVerificationStrategy:
+                key: "${host_key}"
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - basicSSHUserPrivateKey:
+              scope: SYSTEM
+              id: agent-key
+              username: jenkins
+              privateKeySource:
+                directEntry:
+                  privateKey: "${agent_key}"
+          - usernamePassword:
+              scope: GLOBAL
+              id: gitea-robot
+              username: robot
+              password: "${robot_password}"
+
+unclassified:
+  location:
+    url: http://jenkins:8088/

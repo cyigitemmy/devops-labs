@@ -40,6 +40,9 @@ Do your own work in the `work` folder. Git ignores it.
 | `lab07-2` | 7.2 Publishing to an artifact repository |
 | `lab08-1` | 8.1 Fees Desk with Docker Compose |
 | `lab08-2` | 8.2 Smaller, safer images in your own registry |
+| `lab09-1` | 9.1 A first pipeline as code |
+| `lab09-2` | 9.2 Pull requests, a gate and one version per change |
+| `lab09-3` | 9.3 A quality gate with SonarQube |
 | `fees-desk` | Source code of the sample application |
 
 | File | Purpose |

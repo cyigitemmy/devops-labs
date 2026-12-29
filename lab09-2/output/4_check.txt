@@ -1,0 +1,9 @@
+$ ../lab09-2/check.sh ada-dev
+PASS  [1]  main accepts only pull requests with a green check
+PASS  [1]  Gitea tells Jenkins about every push
+PASS  [2]  the gate stopped a pull request until it was correct
+PASS  [2]  each version belongs to one change on main; none is missing
+PASS  [2]  the images of version 1.2.1 are yours, from its commit
+PASS  [1]  a push started a successful build of main
+PASS  [1]  robot is no administrator and commits nothing
+Score 10/10   ada-dev   2026-12-29

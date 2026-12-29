@@ -1,0 +1,16 @@
+# Added to compose.yaml: SonarQube, and its token for Jenkins.
+services:
+  sonarqube:
+    image: sonarqube:26.12.0.136340-community
+    restart: unless-stopped
+    ports: ["127.0.0.1:9000:9000"]
+    volumes: ["sonar-data:/opt/sonarqube/data"]
+
+  jenkins:
+    secrets: [sonar_token]
+
+secrets:
+  sonar_token: { file: ./secrets/sonar_token }
+
+volumes:
+  sonar-data:

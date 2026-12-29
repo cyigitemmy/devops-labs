@@ -37,5 +37,16 @@ fresh; cp "$here"/../lab08-1/solution/api/Dockerfile fees-desk/api/; redo
 expect 6 "api still uses the single-stage image"
 fresh; sed -i 's|^CMD|ENV DB_PASSWORD='"$(sed -n 's/^DB_PASSWORD=//p' fees-desk/.env)"'\nCMD|' fees-desk/web/Dockerfile; redo
 expect 9 "password written into a Dockerfile"
+if [ -n "${GITHUB_ACTIONS:-}" ]; then  # Part 6 and Section 8.4 need the open Internet
+  fresh; redo; (cd fees-desk; docker compose push) >"$t/compose.log" 2>&1
+  docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --severity HIGH,CRITICAL \
+    --ignore-unfixed localhost:5000/fees-api:1.1.0 >"$t/scan.log" 2>&1 || echo "::warning::Trivy failed"
+  tail -n 40 "$t/scan.log"; found=$(grep -m1 '^Total' "$t/scan.log")
+  build() { docker buildx build --platform linux/amd64,linux/arm64 -t localhost:5000/fees-worker:multi --push fees-desk/worker >"$t/multi.log" 2>&1; }
+  first="worked at once"; build || { first="needed the emulator: $(grep -m1 -o 'exec format error\|not supported' "$t/multi.log")"
+    docker run --privileged --rm tonistiigi/binfmt --install arm64 >/dev/null; build || { echo "::warning::multi-platform build failed"; tail "$t/multi.log"; }; }
+  docker buildx imagetools inspect localhost:5000/fees-worker:multi | grep 'Platform: *linux'
+  echo "::notice title=Chapter 8::Trivy: ${found:-nothing found}; the multi-platform build $first; Docker $(docker version -f '{{.Server.Version}}')"
+fi
 (cd fees-desk; docker compose down -v) >/dev/null 2>&1; docker rm -fv registry-test >/dev/null
 exit $bad

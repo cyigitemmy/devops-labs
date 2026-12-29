@@ -1,0 +1,4 @@
+          - string:
+              scope: GLOBAL
+              id: sonar-token
+              secret: "${sonar_token}"

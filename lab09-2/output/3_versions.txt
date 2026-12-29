@@ -1,0 +1,7 @@
+$ git switch main
+$ git pull
+$ git tag --sort=version:refname
+v1.2.0
+v1.2.1
+$ curl -s http://localhost:5000/v2/fees-web/tags/list
+{"name":"fees-web","tags":["1.2.0","1.2.1","43bdf3718fc2","adbbc4bb2fe5"]}

@@ -1,0 +1,26 @@
+# Printed in Section 9.11 of the book. It tests the web part of Fees Desk with
+# two versions of Node.js, and then builds its image.
+name: Chapter 9 example
+on:
+  push:
+    paths: ["lab09-1/app/**", ".github/workflows/chapter9-example.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node: ["22", "24"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run the tests
+        run: |
+          docker run --rm -v "$PWD/lab09-1/app/web:/app" -w /app \
+            node:${{ matrix.node }}-alpine npm test
+  build:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build -t fees-web:${{ github.sha }} lab09-1/app/web

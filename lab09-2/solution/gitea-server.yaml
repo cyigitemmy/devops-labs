@@ -1,0 +1,5 @@
+  giteaServers:
+    servers:
+      - displayName: Gitea
+        serverUrl: http://gitea:3000
+        manageHooks: false        # we make the webhook ourselves

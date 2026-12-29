@@ -1,0 +1,4 @@
+$ curl -s http://localhost:5000/v2/fees-web/tags/list
+{"name":"fees-web","tags":["adbbc4bb2fe5"]}
+$ git log -1 --format=%h --abbrev=12
+adbbc4bb2fe5

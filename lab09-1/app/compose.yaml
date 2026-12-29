@@ -1,0 +1,78 @@
+name: fees-desk
+
+services:
+  web:
+    build:
+      context: ./web
+      labels: { school.code: "${SCHOOL_CODE}" }
+    image: localhost:5000/fees-web:${VERSION:-dev}
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      API_HOST: api
+      SCHOOL_CODE: ${SCHOOL_CODE}
+    networks: [front]
+    depends_on:
+      api: { condition: service_healthy }
+
+  api:
+    build:
+      context: ./api
+      labels: { school.code: "${SCHOOL_CODE}" }
+    image: localhost:5000/fees-api:${VERSION:-dev}
+    restart: unless-stopped
+    environment: &backend
+      DB_HOST: db
+      DB_NAME: fees
+      DB_USER: fees
+      DB_PASSWORD: ${DB_PASSWORD}
+      QUEUE_HOST: queue
+    networks: [front, back]
+    depends_on:
+      db: { condition: service_healthy }
+      queue: { condition: service_healthy }
+    healthcheck:
+      test: wget -q -O /dev/null http://localhost:8081/health
+      interval: 5s
+      start_period: 20s
+
+  worker:
+    build:
+      context: ./worker
+      labels: { school.code: "${SCHOOL_CODE}" }
+    image: localhost:5000/fees-worker:${VERSION:-dev}
+    restart: unless-stopped
+    environment: *backend
+    networks: [back]
+    depends_on:
+      api: { condition: service_healthy }
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fees
+      POSTGRES_USER: fees
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    networks: [back]
+    healthcheck:
+      test: pg_isready -h 127.0.0.1 -U fees -d fees
+      interval: 5s
+      start_period: 20s
+
+  queue:
+    image: redis:8-alpine
+    restart: unless-stopped
+    networks: [back]
+    healthcheck:
+      test: redis-cli ping
+      interval: 5s
+
+networks:
+  front:
+  back:
+    internal: true
+
+volumes:
+  db-data:

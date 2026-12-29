@@ -16,12 +16,15 @@
 | PostgreSQL image | `postgres:17-alpine` | Chapter 8 |
 | Redis image | `redis:8-alpine` | Chapter 8 |
 | Registry image | `registry:3` | Chapter 8 |
+| Jenkins image | `jenkins/jenkins:2.580.3-lts-jdk21`; plugins in `lab09-1/platform/jenkins/plugins.txt` | Chapter 9 |
+| Gitea image | `gitea/gitea:29.0.0-rootless` | Chapter 9 |
+| SonarQube images | `sonarqube:26.12.0.136340-community`, `sonarsource/sonar-scanner-cli:12` | Chapter 9 |
 
 Corrections and updates are recorded here, newest first:
 
 - 29 December 2026: the book grew from 16 to 20 chapters, so folders were renamed:
   `lab03-2` is now `lab05-2`, and `lab05-1` and `lab05-2` are now `lab08-1` and
-  `lab08-2`. Laboratories 2.1 to 5.1, 5.3, 6.1, 6.2, 7.1 and 7.2 were added.
+  `lab08-2`. Laboratories 2.1 to 5.1, 5.3, 6.1, 6.2, 7.1, 7.2 and 9.1 to 9.3 were added.
 - 28 December 2026: the checker for Laboratory 8.2 no longer accepts a container
   that runs an older image. If its first check fails, run `docker compose up -d`.
 - 28 December 2026: first draft.

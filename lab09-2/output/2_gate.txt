@@ -1,0 +1,5 @@
+i pass 3
+i fail 0
+i Error: 85.71% line coverage does not meet threshold of 90%.
+i file      | line % | branch % | funcs % | uncovered lines
+i page.js   |  85.71 |   100.00 |   80.00 | 24-27

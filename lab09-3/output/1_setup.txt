@@ -1,0 +1,4 @@
+$ ../../lab09-3/setup.sh
+admin: the password is Aa1! followed by secrets/admin_password
+quality gate fees: coverage 80 % or more, reliability A, security A
+projects, webhook and token are ready

@@ -1,0 +1,8 @@
+$ ../lab09-3/check.sh ada-dev
+PASS  [1]  SonarQube needs a login, and not admin/admin
+PASS  [2]  both projects use your quality gate, fees
+PASS  [2]  the newest commit on main passed the gate
+PASS  [3]  the gate stopped code whose tests had all passed
+PASS  [1]  the pipeline of main waits for the gate
+PASS  [1]  the SonarQube token is in no commit
+Score 10/10   ada-dev   2026-12-29

@@ -1,0 +1,4 @@
+# The test needs no port on the machine, so it cannot disturb anything there.
+services:
+  web:
+    ports: !reset []

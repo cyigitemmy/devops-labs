@@ -1,0 +1,10 @@
+$ ../lab09-1/check.sh ada-dev
+PASS  [1]  Jenkins shows nothing without a login
+PASS  [1]  builds run on lab-vm, never on the controller
+PASS  [2]  the newest commit on main was built successfully
+PASS  [1]  its test results are recorded in Jenkins
+PASS  [2]  its three images are in the registry
+PASS  [1]  the images carry your own label, SCH-3559
+PASS  [1]  a commit with a failed test pushed no image
+PASS  [1]  the Jenkinsfile contains no password
+Score 10/10   ada-dev   2026-12-29

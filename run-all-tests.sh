@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Runs every author's test. Needs Docker, Python 3, and free ports 5000 and 8080.
+# Usage: ./run-all-tests.sh [pattern], for example "lab08*". Without one: all.
 cd "$(dirname "$0")" || exit 1
 bad=0; out=$(mktemp)
 
@@ -13,7 +14,8 @@ report() {  # on GitHub, show the first problem on the run's own page
   echo "::error title=$1::${text//$'\n'/%0A}"
 }
 
-for t in lab*/test_*.sh; do
+# shellcheck disable=SC2231  # the pattern must be expanded here
+for t in ${1:-lab*}/test_*.sh; do
   echo "== $t"
   bash "$t" 2>&1 | tee "$out"
   [ "${PIPESTATUS[0]}" = 0 ] || { bad=1; report "$t"; }

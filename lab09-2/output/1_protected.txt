@@ -1,0 +1,3 @@
+$ git push
+remote: error: Not allowed to push to protected branch main
+ ! [remote rejected] main -> main (pre-receive hook declined)

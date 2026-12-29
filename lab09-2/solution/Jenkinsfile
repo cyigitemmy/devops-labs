@@ -1,0 +1,62 @@
+pipeline {
+  agent { label 'docker' }
+
+  options {
+    timestamps()
+    timeout(time: 20, unit: 'MINUTES')
+    disableConcurrentBuilds()
+    buildDiscarder(logRotator(numToKeepStr: '20'))
+  }
+
+  environment {
+    SCHOOL_CODE = 'SCH-0000'
+  }
+
+  stages {
+    stage('Choose the version') {
+      steps {
+        withCredentials([gitUsernamePassword(credentialsId: 'gitea-robot')]) {
+          sh "git fetch -q --prune --force origin '+refs/tags/*:refs/tags/*'"
+        }
+        script {
+          env.VERSION = env.BRANCH_NAME == 'main'
+            ? sh(script: './scripts/next-version.sh', returnStdout: true).trim()
+            : "test-${env.GIT_COMMIT.take(12)}"
+          currentBuild.displayName = "#${env.BUILD_NUMBER} ${env.VERSION}"
+        }
+      }
+    }
+
+    stage('Tests and coverage') {
+      agent {
+        docker {
+          image 'node:24-alpine'
+          reuseNode true
+        }
+      }
+      steps {
+        dir('web') { sh 'npm run test:gate' }
+      }
+      post {
+        always { junit 'web/report.xml' }
+      }
+    }
+
+    stage('Build images') {
+      steps { sh 'docker compose build' }
+    }
+
+    stage('Smoke test') {
+      steps { sh './tests/smoke.sh' }
+    }
+
+    stage('Release') {
+      when { branch 'main' }
+      steps {
+        withCredentials([gitUsernamePassword(credentialsId: 'gitea-robot')]) {
+          sh './scripts/release.sh'
+        }
+      }
+    }
+  }
+}

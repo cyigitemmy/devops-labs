@@ -1,0 +1,39 @@
+name: ci
+
+services:
+  jenkins:
+    build: ./jenkins
+    image: feesdesk-jenkins:1
+    restart: unless-stopped
+    ports: ["127.0.0.1:8088:8088"]
+    environment:
+      JENKINS_OPTS: --httpPort=8088
+      JAVA_OPTS: -Xmx768m -Djenkins.install.runSetupWizard=false
+      CASC_JENKINS_CONFIG: /usr/share/jenkins/jenkins.yaml
+    secrets: [admin_password, robot_password, agent_key, host_key]
+    volumes: ["jenkins-data:/var/jenkins_home"]
+    extra_hosts: ["lab-vm:host-gateway"]
+
+  gitea:
+    image: gitea/gitea:29.0.0-rootless
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GITEA__server__ROOT_URL: http://gitea:3000/
+      GITEA__server__DISABLE_SSH: "true"
+      GITEA__security__INSTALL_LOCK: "true"
+      GITEA__service__DISABLE_REGISTRATION: "true"
+      GITEA__webhook__ALLOWED_HOST_LIST: private
+      GITEA__actions__ENABLED: "false"
+    volumes: ["gitea-data:/var/lib/gitea", "gitea-config:/etc/gitea"]
+
+secrets:
+  admin_password: { file: ./secrets/admin_password }
+  robot_password: { file: ./secrets/robot_password }
+  agent_key: { file: ./secrets/agent_key }
+  host_key: { file: ./secrets/host_key }
+
+volumes:
+  jenkins-data:
+  gitea-data:
+  gitea-config:

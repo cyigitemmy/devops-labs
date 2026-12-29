@@ -1,0 +1,5 @@
+$ ../../lab09-1/gitea-setup.sh ada-dev
+created: account ada-dev
+created: account robot
+created: repository fees-desk
+set:     right to read for robot

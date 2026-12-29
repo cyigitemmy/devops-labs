@@ -1,0 +1,10 @@
+✓ a name with markup cannot become part of the page (1.39464ms)
+✗ a payment without a receipt is shown as pending (1.577386ms)
+✓ the page shows the school code and every payment (0.232003ms)
+...
+  The input did not match the regular expression /<td>pending<\/td>/. Input:
+  '<tr><td>7</td><td>Amina Bello</td><td>45000</td><td>waiting</td></tr>'
+...
+Stage "Build images" skipped due to earlier failure(s)
+Stage "Smoke test" skipped due to earlier failure(s)
+Stage "Push images" skipped due to earlier failure(s)

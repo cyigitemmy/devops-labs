@@ -1,0 +1,5 @@
+i pass 5
+i fail 0
+i page.js   | 100.00 |   100.00 |  100.00 |
+Quality gate is 'ERROR'
+ERROR: Pipeline aborted due to quality gate failure: ERROR
