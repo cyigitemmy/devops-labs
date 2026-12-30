@@ -1,0 +1,3 @@
+The new disk vol-d0c6d2faaf3fc9ed6 is ready.
+i-975e6f2b3ecdf617a runs with it.
+The old disk vol-444e882f02bb1cfca is kept.

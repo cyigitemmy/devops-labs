@@ -1,0 +1,5 @@
+would delete snap-21dca1b4f42a79834 of fees-db, Wed Dec 30 22:50:25 2026
+would delete snap-2e920454219d1aa28 of fees-db, Wed Dec 30 22:50:23 2026
+would delete snap-cf81fdc8f78935c39 of fees-web, Wed Dec 30 22:50:27 2026
+would delete snap-5aeba212d7aab5947 of fees-web, Wed Dec 30 22:50:24 2026
+4 snapshot(s). Nothing is deleted yet. If the list is right, add --yes.

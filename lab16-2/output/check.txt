@@ -1,0 +1,9 @@
+PASS  [2]  of each disk, the newest complete snapshots stay
+PASS  [1]  'clean' waits for --yes, and touches only its own snapshots
+PASS  [1]  your tests pass, with one of your own: 6 passed
+PASS  [1]  every disk with the tag Backup=daily has a new snapshot
+PASS  [1]  no disk has more than 3 of them: [1, 3, 3]
+PASS  [1]  the snapshot that was made by hand is still there
+PASS  [2]  fees-db runs with a restored disk
+PASS  [1]  the damaged disk is kept, and it says what replaced it
+Score 10/10   ada-dev

@@ -55,6 +55,8 @@ Do your own work in the `work` folder. Git ignores it.
 | `lab14-2` | 14.2 Terraform: a network, servers and a shared state (AWS, or the training cloud) |
 | `lab15-1` | 15.1 Ansible: two servers from one description |
 | `lab15-2` | 15.2 Ansible: roles, an encrypted secret, and releases by Jenkins |
+| `lab16-1` | 16.1 Python: a tool that finds idle resources (training cloud) |
+| `lab16-2` | 16.2 Python: backup and restore of disks with boto3 (AWS, or the training cloud) |
 | `fees-desk` | Source code of the sample application |
 
 | File | Purpose |

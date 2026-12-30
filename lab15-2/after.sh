@@ -18,8 +18,9 @@ play 2 "a new password"; git add -A; git commit -qm "A new password"; expect 15-
 ANSIBLE_VAULT_PASSWORD_FILE=/dev/null ansible-playbook site.yaml --check 2>&1 | grep -i -m1 "vault" | cut -c1-120
 # Jenkins and Gitea
 cd "$t" || exit 1
-"$labs/lab09-1/start.sh" "$u" >/dev/null || stop "lab09-1/start.sh"
+# The machines of GitHub use Java 17 unless we choose another one, and start.sh wants 21.
 if [ -n "${GITHUB_ACTIONS:-}" ]; then sudo systemctl start ssh; [ -z "${JAVA_HOME_21_X64:-}" ] || sudo ln -sf "$JAVA_HOME_21_X64/bin/java" /usr/bin/java; fi
+"$labs/lab09-1/start.sh" "$u" >"$t/log" 2>&1 || stop "lab09-1/start.sh"
 (cd ci && "$labs/lab09-1/solution/agent.sh")
 [ -z "${JENKINS_IMAGE:-}" ] || printf 'FROM %s\nCOPY jenkins.yaml /usr/share/jenkins/jenkins.yaml\n' "$JENKINS_IMAGE" > ci/jenkins/Dockerfile
 finish() { (cd "$t/ci" && docker compose down -v) >/dev/null 2>&1; "$here/servers.sh" down >/dev/null; rm -rf "$t"; exit "$bad"; }

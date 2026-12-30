@@ -7,7 +7,10 @@ here=$(cd "$(dirname "$0")" && pwd); labs=$here/..; u=ada-dev; bad=0; t=$(mktemp
 export ANSIBLE_NOCOLOR=1 ANSIBLE_PRIVATE_KEY_FILE=$t/key no_proxy="gitea,jenkins,127.0.0.1,localhost,10.15.0.10,10.15.0.11,10.15.0.12"
 unset ANSIBLE_FORCE_COLOR
 if [ -n "${GITHUB_ACTIONS:-}" ]; then  # these machines have an Ansible of their own
-  "$here/tools.sh" || exit 1; export PATH=/opt/ansible/bin:$PATH; fi
+  "$here/tools.sh" || exit 1; export PATH=/opt/ansible/bin:$PATH
+  # Jenkins connects by SSH, and finds the programs of /opt/pipx_bin first
+  for p in /opt/pipx_bin/ansible*; do p=${p##*/}
+    [ ! -x "/opt/ansible/bin/$p" ] || sudo ln -sf "/opt/ansible/bin/$p" /opt/pipx_bin/; done; fi
 ansible --version | head -n 1
 finish() { "$here/servers.sh" down >/dev/null; rm -rf "$t"; exit "$bad"; }
 stop() { echo "WRONG $1"; tail -40 "$t/log" | cut -c1-300; bad=1; finish; }

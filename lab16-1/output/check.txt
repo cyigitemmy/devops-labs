@@ -1,0 +1,10 @@
+PASS  [1]  idle disks: 11 of 11 found
+PASS  [1]  idle addresses: 6 of 6 found
+PASS  [1]  idle servers: 3 of 3 found
+PASS  [1]  idle snapshots: 3 of 3 found
+PASS  [2]  nothing else is in the report
+PASS  [1]  things that are younger than 14 days are left alone
+PASS  [1]  the prices are right, and no error looks like a good report
+PASS  [1]  your tests pass, with one of your own: 7 passed
+PASS  [1]  the role waste-reader is enough, and it can change nothing
+Score 10/10   ada-dev

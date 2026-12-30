@@ -1,0 +1,24 @@
+ 10.00 eu-west-1  disk     vol-ef2478fa3f7eeb633  data-2    no server uses it
+  8.00 eu-north-1 disk     vol-167976ae3bfa30263  data-4    no server uses it
+  5.00 eu-north-1 disk     vol-6dff17ae195ec8b2c  data-7    no server uses it
+  4.00 eu-north-1 disk     vol-6c0c6e25fe0eed42e  data-5    no server uses it
+  4.00 eu-north-1 disk     vol-f8edf040b295f8990  data-8    no server uses it
+  4.00 eu-west-1  disk     vol-d3c6b2db9dacfcec5  data-1    no server uses it
+  4.00 eu-west-1  disk     vol-325536ce7b3d0d1be  data-3    no server uses it
+  4.00 eu-west-1  disk     vol-298de267ffc2e1a91  data-4    no server uses it
+  3.65 eu-north-1 address  127.141.226.37         old-0     no server uses it
+  3.65 eu-north-1 address  127.141.88.137         old-1     no server uses it
+  3.65 eu-north-1 address  127.93.96.49           old-2     no server uses it
+  3.65 eu-west-1  address  127.22.208.212         old-0     no server uses it
+  3.65 eu-west-1  address  127.166.155.121        old-1     no server uses it
+  3.65 eu-west-1  address  127.172.68.94          old-2     no server uses it
+  3.20 eu-north-1 server   i-e82583637508e63bd    report-1  stopped 2026-12-30
+  3.20 eu-north-1 server   i-c5c06aedd394c8d3b    test-2    stopped 2026-12-30
+  3.20 eu-west-1  server   i-d6d994898826d1ba3    test-2    stopped 2026-12-30
+  2.50 eu-west-1  snapshot snap-b1371a43582c25d01 copy-6    its disk is gone
+  1.60 eu-north-1 disk     vol-1b7ad0e01235d5ab9  data-9    no server uses it
+  1.00 eu-west-1  snapshot snap-7c46be4fc32133cd9 copy-0    its disk is gone
+  0.50 eu-north-1 disk     vol-29eb7585a7bbe40fe  data-1    no server uses it
+  0.50 eu-north-1 disk     vol-6cf117df670f44f56  data-2    no server uses it
+  0.25 eu-north-1 snapshot snap-7938002cdd2888c2c copy-0    its disk is gone
+ 80.85 USD in a month, for 23 things
