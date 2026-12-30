@@ -3,6 +3,7 @@
 # the real Jenkins, Gitea and SonarQube. Needs Docker, sudo, an SSH server and
 # Java 21 on this machine, free ports 3000, 5000, 8088 and 9000, and 5 GB of memory.
 # JENKINS_IMAGE=<name> skips the build of the Jenkins image.
+# THEN=<file> runs the tests in that file in place of 9.3 (see Laboratory 11.2).
 # OUT=<folder> keeps the outputs of the checkers and the logs of the builds.
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd); labs=$here/..; u=ada-dev; bad=0
@@ -11,11 +12,11 @@ export no_proxy="gitea,jenkins,sonarqube,127.0.0.1,localhost" GIT_CONFIG_GLOBAL=
 git config --global user.name "$u"; git config --global user.email "$u@example.com"
 git config --global push.negotiate false
 begin=$(date +%s)
-expect() {  # expect <laboratory> <score> <case> [username]
-  local out got; out=$("$labs/lab09-$1/check.sh" "${4:-$u}"); got=$(grep -oE 'Score [0-9]+' <<<"$out" | cut -d' ' -f2)
-  [ -z "${OUT:-}" ] || echo "$out" > "$OUT/check9.$1-$got.txt"
-  if [ "${got:-none}" = "$2" ]; then echo "ok    9.$1 $3: $got/10"
-  else echo "WRONG 9.$1 $3: ${got:-none}, expected $2"; echo "$out"; bad=1; fi; }
+expect() {  # expect <laboratory, such as 09-1> <score> <case> [username]
+  local out got; out=$("$labs/lab$1/check.sh" "${4:-$u}"); got=$(grep -oE 'Score [0-9]+' <<<"$out" | cut -d' ' -f2)
+  [ -z "${OUT:-}" ] || echo "$out" > "$OUT/check$1-$got.txt"
+  if [ "${got:-none}" = "$2" ]; then echo "ok    $1 $3: $got/10"
+  else echo "WRONG $1 $3: ${got:-none}, expected $2"; echo "$out"; bad=1; fi; }
 say() { if [ "$1" = "$2" ]; then echo "ok    $3"; else echo "WRONG $3: $2, expected $1"; bad=1; fi; }
 trap 'exit 1' USR1   # stop may be called inside $( ), where exit is not enough
 stop() { exec >&2; echo "WRONG $1"
@@ -62,35 +63,35 @@ docker run -d --name registry-test -p 127.0.0.1:5000:5000 registry:3 >/dev/null
 "$here/start.sh" "$u" || exit 1
 (cd ci && "$here/solution/agent.sh")
 up; echo "platform ready after $(($(date +%s) - begin)) s"
-expect 1 0 "no repository yet"
+expect 09-1 0 "no repository yet"
 (cd ci && "$here/gitea-setup.sh" "$u") || exit 1
 again=$(cd ci && "$here/gitea-setup.sh" "$u"); [[ $again != *created* ]] || { echo "WRONG gitea-setup.sh cannot be repeated"; bad=1; }
-expect 1 2 "platform started, nothing pushed"
+expect 09-1 2 "platform started, nothing pushed"
 sed 's/SCH-0000/SCH-3559/' "$here/solution/Jenkinsfile" > ci/fees-desk/Jenkinsfile
 commit "Add the pipeline"; push main; (cd ci && "$here/solution/job.sh" "$u")
 say SUCCESS "$(wait_commit job/fees-desk)" "the first pipeline is green"
-expect 1 9 "no red build yet"
+expect 09-1 9 "no red build yet"
 build() { (cd ci && "$here/solution/job.sh" "$u" build "$1"); }
 sed -i "s/'pending'/'waiting'/" ci/fees-desk/web/page.js; commit "Say waiting"; push main; build fees-desk
 say FAILURE "$(wait_commit job/fees-desk)" "a failed test stops the pipeline"
-expect 1 4 "main is broken"
+expect 09-1 4 "main is broken"
 g revert --no-edit HEAD >/dev/null; sed -i 's/SCH-3559/SCH-0001/' ci/fees-desk/Jenkinsfile
 echo "// $(password)" >> ci/fees-desk/Jenkinsfile; commit "Bad ideas"; push main; build fees-desk
 say SUCCESS "$(wait_commit job/fees-desk)" "the corrected program is green"
-expect 1 8 "wrong label, and a password in the Jenkinsfile"
+expect 09-1 8 "wrong label, and a password in the Jenkinsfile"
 sed 's/SCH-0000/SCH-3559/' "$here/solution/Jenkinsfile" > ci/fees-desk/Jenkinsfile; commit "Correct it"; push main; build fees-desk
 wait_commit job/fees-desk >/dev/null
-before=$(docker ps -q | sort; last job/fees-desk); expect 1 10 "correct answer"
+before=$(docker ps -q | sort; last job/fees-desk); expect 09-1 10 "correct answer"
 say "$before" "$(docker ps -q | sort; last job/fees-desk)" "the checker changes nothing"
-expect 1 0 "another learner's work" someone-else
+expect 09-1 0 "another learner's work" someone-else
 
 echo "== 9.2"
-expect 2 0 "nothing done"
+expect 09-2 0 "nothing done"
 cat "$labs/lab09-2/solution/gitea-server.yaml" >> ci/jenkins/jenkins.yaml; up
 cp -r "$labs/lab09-2/app/." ci/fees-desk/; sed 's/SCH-0000/SCH-3559/' "$labs/lab09-2/solution/Jenkinsfile" > ci/fees-desk/Jenkinsfile
 commit "Coverage, versions and releases"; push main; (cd ci && "$labs/lab09-2/solution/job.sh" "$u")
 say SUCCESS "$(wait_number job/fees/job/main 1)" "the first release is green"
-expect 2 5 "one release, no pull request"
+expect 09-2 5 "one release, no pull request"
 g switch -qc summary; cat "$labs/lab09-2/solution/summary.js" >> ci/fees-desk/web/page.js; commit "Add a summary"; push summary; n=$(request summary)
 say FAILURE "$(wait_number "job/fees/job/PR-$n" 1)" "code without a test is stopped"
 gitea "/pulls/$n/merge" -d '{"Do": "merge"}' >/dev/null 2>&1 && { echo "WRONG a red request could be merged"; bad=1; }
@@ -98,14 +99,15 @@ cat "$labs/lab09-2/solution/summary.test.js" >> ci/fees-desk/web/page.test.js; c
 say SUCCESS "$(wait_number "job/fees/job/PR-$n" 2)" "with its test it passes"
 merge "$n"; say SUCCESS "$(wait_number job/fees/job/main 2)" "the merge makes a release"
 sleep 20; say "2" "$(last job/fees/job/main | cut -d' ' -f1)" "the new tag starts no further build"
-expect 2 10 "correct answer"
-build fees/job/main; wait_number job/fees/job/main 3 >/dev/null; expect 2 10 "the same commit built again"
-gitea /tags -d "{\"tag_name\": \"v1.2.2\", \"target\": \"$(g rev-parse HEAD)\"}" >/dev/null; expect 2 6 "two versions for one commit"
-gitea /tags/v1.2.2 -X DELETE; gitea /collaborators/robot -X PUT -d '{"permission": "admin"}'; expect 2 9 "robot is an administrator"
-gitea /collaborators/robot -X PUT -d '{"permission": "write"}'; expect 2 0 "another learner's work" someone-else
+expect 09-2 10 "correct answer"
+build fees/job/main; wait_number job/fees/job/main 3 >/dev/null; expect 09-2 10 "the same commit built again"
+gitea /tags -d "{\"tag_name\": \"v1.2.2\", \"target\": \"$(g rev-parse HEAD)\"}" >/dev/null; expect 09-2 6 "two versions for one commit"
+gitea /tags/v1.2.2 -X DELETE; gitea /collaborators/robot -X PUT -d '{"permission": "admin"}'; expect 09-2 9 "robot is an administrator"
+gitea /collaborators/robot -X PUT -d '{"permission": "write"}'; expect 09-2 0 "another learner's work" someone-else
 
+if [ -n "${THEN:-}" ]; then . "$THEN"; else
 echo "== 9.3"
-expect 3 0 "SonarQube is missing"
+expect 09-3 0 "SonarQube is missing"
 [ "$(cat /proc/sys/vm/max_map_count)" -ge 262144 ] || sudo sysctl -qw vm.max_map_count=262144
 "$labs/lab09-3/start.sh"; begin9=$(date +%s); dc up -d sonarqube >/dev/null 2>&1
 until_ok 300 eval 'curl -s http://127.0.0.1:9000/api/system/status | grep -q "\"UP\""' || stop "SonarQube did not start"
@@ -115,17 +117,18 @@ up; g switch -qc sonar; cp -r "$labs/lab09-3/app/." ci/fees-desk/; sed 's/SCH-00
 commit "Ask SonarQube"; push sonar; n=$(request sonar)
 say SUCCESS "$(wait_number "job/fees/job/PR-$n" 1)" "the gate accepts the project"
 merge "$n"; say SUCCESS "$(wait_number job/fees/job/main 4)" "main is green"
-expect 3 7 "no bad change was stopped yet"
+expect 09-3 7 "no bad change was stopped yet"
 g switch -qc total; cat "$labs/lab09-3/solution/total.js" >> ci/fees-desk/web/page.js; cat "$labs/lab09-3/solution/total.test.js" >> ci/fees-desk/web/page.test.js; commit "Add the total"; push total; n=$(request total)
 say FAILURE "$(wait_number "job/fees/job/PR-$n" 1)" "the gate stops a bug that the test missed"
 sed -i 's/sum =+/sum +=/' ci/fees-desk/web/page.js; commit "Correct the total"; push total
 say SUCCESS "$(wait_number "job/fees/job/PR-$n" 2)" "the corrected total passes"
 merge "$n"; say SUCCESS "$(wait_number job/fees/job/main 5)" "main is green again"
-expect 3 10 "correct answer"; expect 2 10 "still correct"
+expect 09-3 10 "correct answer"; expect 09-2 10 "still correct"
 curl -fsS -u "admin:Aa1!$(password)" -X POST http://127.0.0.1:9000/api/qualitygates/deselect -d projectKey=fees-desk
-expect 3 8 "main uses another gate"
+expect 09-3 8 "main uses another gate"
+fi
 memory=$(docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' | grep ^ci- | tr '\n' ' ')
 echo "memory: $memory"
-[ -z "${GITHUB_ACTIONS:-}" ] || echo "::notice title=Chapter 9::$memory; $(($(date +%s) - begin)) s"
+[ -z "${GITHUB_ACTIONS:-}" ] || echo "::notice title=${THEN:+With 11.2, }Chapter 9::$memory; $(($(date +%s) - begin)) s"
 dc down -v >/dev/null 2>&1; docker rm -fv registry-test >/dev/null; rm -rf "$t"
 exit "$bad"

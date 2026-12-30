@@ -1,0 +1,9 @@
+$ ../lab11-2/check.sh ada-dev
+PASS  [1]  production answers with version 1.3.2
+PASS  [2]  this is your newest release, built from its commit
+PASS  [2]  Jenkins put it into production, not a person
+PASS  [2]  a bad version (1.3.1) was taken back by itself
+PASS  [1]  the search works, also for a payer with one name
+PASS  [1]  an older good version is running, ready for a rollback
+PASS  [1]  only the balancer can be reached; the password is safe
+Score 10/10   ada-dev   2026-12-30

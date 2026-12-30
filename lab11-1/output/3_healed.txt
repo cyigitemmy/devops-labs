@@ -1,0 +1,4 @@
+$ aws autoscaling describe-auto-scaling-groups --output text \
+    --query 'AutoScalingGroups[0].Instances[].[InstanceId,LifecycleState]'
+i-f4c832b59d715615d	InService
+i-f24244fa87d6c7e20	InService

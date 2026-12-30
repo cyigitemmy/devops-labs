@@ -1,0 +1,46 @@
+# One version of the application. It runs twice: once as blue, once as green.
+name: fees-${COLOUR}
+
+x-backend: &backend
+  DB_HOST: db
+  DB_NAME: fees
+  DB_USER: fees
+  DB_PASSWORD: ${DB_PASSWORD}
+  QUEUE_HOST: queue
+
+services:
+  web:
+    image: localhost:5000/fees-web:${VERSION}
+    restart: unless-stopped
+    environment:
+      API_HOST: api-${COLOUR}
+      SCHOOL_CODE: ${SCHOOL_CODE}
+      VERSION: ${VERSION}
+    networks:
+      front: { aliases: ["web-${COLOUR}"] }
+    healthcheck:
+      test: wget -q -O /dev/null http://127.0.0.1:8080/health
+      interval: 5s
+      start_period: 20s
+
+  api:
+    image: localhost:5000/fees-api:${VERSION}
+    restart: unless-stopped
+    environment: *backend
+    networks:
+      front: { aliases: ["api-${COLOUR}"] }
+      back:
+    healthcheck:
+      test: wget -q -O /dev/null http://localhost:8081/health
+      interval: 5s
+      start_period: 20s
+
+  worker:
+    image: localhost:5000/fees-worker:${VERSION}
+    restart: unless-stopped
+    environment: *backend
+    networks: [back]
+
+networks:
+  front: { name: fees-prod_front, external: true }
+  back: { name: fees-prod_back, external: true }

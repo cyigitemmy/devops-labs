@@ -45,6 +45,8 @@ Do your own work in the `work` folder. Git ignores it.
 | `lab09-3` | 9.3 A quality gate with SonarQube |
 | `lab10-1` | 10.1 Accounts and least privilege (AWS, or a training cloud without an account) |
 | `lab10-2` | 10.2 A private network and a server (AWS, or the training cloud) |
+| `lab11-1` | 11.1 A service that survives the loss of a server (AWS, or the training cloud) |
+| `lab11-2` | 11.2 Continuous deployment with a canary and rollback (Jenkins) |
 | `fees-desk` | Source code of the sample application |
 
 | File | Purpose |

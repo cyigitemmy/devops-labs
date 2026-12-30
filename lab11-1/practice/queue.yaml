@@ -1,0 +1,22 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Receipts wait in a queue; a table remembers the payments
+Resources:
+  Failed:
+    Type: AWS::SQS::Queue
+  Receipts:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 20
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt Failed.Arn
+        maxReceiveCount: 2
+  Payments:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: id, AttributeType: S }]
+      KeySchema: [{ AttributeName: id, KeyType: HASH }]
+Outputs:
+  Queue: { Value: !Ref Receipts }
+  Failed: { Value: !Ref Failed }
+  Table: { Value: !Ref Payments }

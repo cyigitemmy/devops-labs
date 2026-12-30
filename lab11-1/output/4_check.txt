@@ -1,0 +1,11 @@
+$ ../lab11-1/check.sh ada-dev
+PASS  [1]  everybody reaches the balancer, and only the balancer the servers
+PASS  [1]  the balancer stands in two public subnets and sends to the servers
+PASS  [1]  it asks each server for /health
+PASS  [1]  the plan: IMDSv2, an encrypted disk, and no SSH key
+PASS  [2]  2 to 4 servers in two private subnets, judged by the balancer
+PASS  [1]  the group grows when the processors are half busy
+PASS  [1]  an e-mail comes when fewer than two servers are healthy
+PASS  [1]  tried: one server was ended, and the group replaced it
+PASS  [1]  tried on this machine: one of two is stopped, all answers come
+Score 10/10   ada-dev

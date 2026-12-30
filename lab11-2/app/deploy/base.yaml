@@ -1,0 +1,40 @@
+# What stays when versions come and go: the data, the queue and the balancer.
+name: fees-prod
+
+services:
+  balancer:
+    image: nginx:1.30-alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:8090:80"]
+    volumes: ["${PROD}/balancer:/etc/nginx/conf.d:ro"]
+    networks: [front]
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fees
+      POSTGRES_USER: fees
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    networks: [back]
+    healthcheck:
+      test: pg_isready -h 127.0.0.1 -U fees -d fees
+      interval: 5s
+      start_period: 20s
+
+  queue:
+    image: redis:8-alpine
+    restart: unless-stopped
+    networks: [back]
+    healthcheck:
+      test: redis-cli ping
+      interval: 5s
+
+networks:
+  front:
+  back:
+    internal: true
+
+volumes:
+  db-data:
