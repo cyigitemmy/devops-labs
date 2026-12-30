@@ -1,0 +1,9 @@
+PASS  [1]  both web servers stand in the group 'web' of the inventory
+PASS  [2]  both show the page of your school, with version 1.1
+PASS  [2]  a second run has nothing to change
+PASS  [1]  version 1.0 was there before, and the way back is still there
+PASS  [1]  the service has its own user, and only root may read the password
+PASS  [1]  SSH accepts no passwords, and Ansible accepts no strange server
+PASS  [1]  noticeboard and nginx start at every boot
+PASS  [1]  ansible-lint finds nothing
+Score 10/10   ada-dev

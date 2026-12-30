@@ -1,0 +1,25 @@
+- name: Install what every server needs
+  ansible.builtin.apt:
+    name: [curl, nginx]
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Allow no passwords for SSH
+  ansible.builtin.copy:
+    content: "PasswordAuthentication no\nPermitRootLogin no\n"
+    dest: /etc/ssh/sshd_config.d/10-school.conf
+    mode: "0644"
+    validate: /usr/sbin/sshd -t -f %s
+  notify: Restart SSH
+
+- name: Allow the keys of the team
+  ansible.posix.authorized_key:
+    user: deploy
+    key: "{{ item }}"
+  loop: "{{ base_more_keys }}"
+
+- name: Remove the welcome page of nginx
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload nginx

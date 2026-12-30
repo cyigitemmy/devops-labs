@@ -1,0 +1,26 @@
+pipeline {
+  agent { label 'docker' }
+  options { disableConcurrentBuilds(); timeout(time: 30, unit: 'MINUTES') }
+  environment {
+    ANSIBLE_PRIVATE_KEY_FILE    = credentials('servers-key')
+    ANSIBLE_VAULT_PASSWORD_FILE = credentials('vault-password')
+    PYTHONUNBUFFERED            = '1'          // show each task at once
+  }
+  stages {
+    stage('Read') {
+      steps { sh 'ansible-lint --offline' }
+    }
+    stage('Trial run') {
+      steps { sh 'ansible-playbook site.yaml --check --diff' }
+    }
+    stage('Apply') {
+      steps { sh 'ansible-playbook site.yaml' }
+    }
+    stage('Proof') {                           // a second run changes nothing
+      steps {
+        sh 'ansible-playbook site.yaml > proof.txt; tail -n 5 proof.txt'
+        sh '! grep -E "changed=[1-9]" proof.txt'
+      }
+    }
+  }
+}

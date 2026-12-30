@@ -1,0 +1,6 @@
+TASK [Install nginx] ***********************************************************
+changed: [web2]
+changed: [web1]
+...
+web1                       : ok=18   changed=16   unreachable=0    failed=0
+web2                       : ok=18   changed=16   unreachable=0    failed=0

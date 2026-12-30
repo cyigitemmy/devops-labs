@@ -1,0 +1,29 @@
+# Practice Set, exercise 3. Three faults. It works only in /tmp on your own machine.
+- name: A notice for the door of the school
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    school: Baptist Academy
+    days: [Monday, Tuesday, Wednesday]
+  tasks:
+    - name: Create the folder
+      ansible.builtin.file:
+        path: /tmp/door-notice
+        state: folder
+        mode: "0755"
+
+    - name: Write the notice
+      ansible.builtin.copy:
+        content: "{{ shool }} is open on {{ days | join(', ') }}.\n"
+        dest: /tmp/door-notice/notice.txt
+        mode: "0644"
+      notify: Tell the porter
+
+    - name: Count how often we were here
+      ansible.builtin.shell: echo visit >> /tmp/door-notice/visits.txt
+
+  handlers:
+    - name: Tell the porter
+      ansible.builtin.debug:
+        msg: The notice is new.

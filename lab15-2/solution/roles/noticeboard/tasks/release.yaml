@@ -1,0 +1,54 @@
+- name: Ask which version is live
+  ansible.builtin.stat:
+    path: /opt/noticeboard/current
+  register: noticeboard_before
+
+- name: Release with a way back
+  block:
+    - name: Choose the version
+      ansible.builtin.file:
+        src: "releases/{{ noticeboard_version }}"
+        dest: /opt/noticeboard/current
+        state: link
+        force: true         # in a trial run, the new folder is not there yet
+      notify: Restart the noticeboard
+
+    - name: Start the services now, and at every boot
+      ansible.builtin.service:
+        name: "{{ item }}"
+        state: started
+        enabled: true
+      loop: [noticeboard, nginx]
+
+    - name: Do now what the changes have asked for
+      ansible.builtin.meta: flush_handlers
+
+    - name: Wait until the right version answers
+      ansible.builtin.uri:
+        url: http://127.0.0.1/health
+        return_content: true
+      register: noticeboard_health
+      until: >-
+        noticeboard_health.status == 200
+        and noticeboard_health.json.version == noticeboard_version
+      retries: 8
+      delay: 2
+      when: not ansible_check_mode
+
+  rescue:
+    - name: Go back to the version before
+      ansible.builtin.file:
+        src: "{{ noticeboard_before.stat.lnk_target }}"
+        dest: /opt/noticeboard/current
+        state: link
+      when: noticeboard_before.stat.exists
+
+    - name: Start the version before
+      ansible.builtin.systemd_service:
+        name: noticeboard
+        state: restarted
+        daemon_reload: true
+
+    - name: Stop here, so that no other server is touched
+      ansible.builtin.fail:
+        msg: "{{ noticeboard_version }} fails, {{ inventory_hostname }} is back"

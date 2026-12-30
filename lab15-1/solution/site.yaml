@@ -1,0 +1,127 @@
+- name: The noticeboard on every web server
+  hosts: web
+  become: true
+  tasks:
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Allow no passwords for SSH
+      ansible.builtin.copy:
+        content: "PasswordAuthentication no\nPermitRootLogin no\n"
+        dest: /etc/ssh/sshd_config.d/10-school.conf
+        mode: "0644"
+        validate: /usr/sbin/sshd -t -f %s
+      notify: Restart SSH
+
+    - name: Create the user of the service
+      ansible.builtin.user:
+        name: noticeboard
+        system: true
+        create_home: false
+        shell: /usr/sbin/nologin
+
+    - name: Create the folders
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - "/opt/noticeboard/releases/{{ noticeboard_version }}"
+        - /etc/noticeboard
+        - /srv/noticeboard
+
+    - name: Copy the program
+      ansible.builtin.copy:
+        src: "app/{{ noticeboard_version }}/app.py"
+        dest: "/opt/noticeboard/releases/{{ noticeboard_version }}/app.py"
+        mode: "0644"
+      notify: Restart the noticeboard
+
+    - name: Choose the version
+      ansible.builtin.file:
+        src: "releases/{{ noticeboard_version }}"
+        dest: /opt/noticeboard/current
+        state: link
+        force: true         # in a trial run, the new folder is not there yet
+      notify: Restart the noticeboard
+
+    - name: Write the settings
+      ansible.builtin.template:
+        src: settings.env.j2
+        dest: /etc/noticeboard/settings.env
+        mode: "0644"
+      notify: Restart the noticeboard
+
+    - name: Write the password of the staff
+      ansible.builtin.copy:
+        content: "{{ staff_token }}\n"
+        dest: /etc/noticeboard/staff-token
+        mode: "0600"
+      no_log: true
+      notify: Restart the noticeboard
+
+    - name: Copy the notices
+      ansible.builtin.copy:
+        src: notices/
+        dest: /srv/noticeboard/
+        mode: "0644"
+
+    - name: Describe the service
+      ansible.builtin.copy:
+        src: noticeboard.service
+        dest: /etc/systemd/system/noticeboard.service
+        mode: "0644"
+      notify: Restart the noticeboard
+
+    - name: Describe the page for nginx
+      ansible.builtin.template:
+        src: noticeboard.conf.j2
+        dest: /etc/nginx/conf.d/noticeboard.conf
+        mode: "0644"
+      notify: Reload nginx
+
+    - name: Remove the welcome page of nginx
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+      notify: Reload nginx
+
+    - name: Start the services now, and at every boot
+      ansible.builtin.service:
+        name: "{{ item }}"
+        state: started
+        enabled: true
+      loop: [noticeboard, nginx]
+
+    - name: Do now what the changes have asked for
+      ansible.builtin.meta: flush_handlers
+
+    - name: Wait until the right version answers
+      ansible.builtin.uri:
+        url: http://127.0.0.1/health
+        return_content: true
+      register: health
+      until: health.status == 200 and health.json.version == noticeboard_version
+      retries: 10
+      delay: 2
+      when: not ansible_check_mode
+
+  handlers:
+    - name: Restart SSH
+      ansible.builtin.service:
+        name: ssh
+        state: restarted
+
+    - name: Restart the noticeboard
+      ansible.builtin.systemd_service:
+        name: noticeboard
+        state: restarted
+        daemon_reload: true
+
+    - name: Reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

@@ -1,0 +1,9 @@
+TASK [Choose the version] ******************************************************
+--- before
++++ after
+@@ -1,4 +1,4 @@
+ {
+     "path": "/opt/noticeboard/current",
+-    "src": "releases/1.0"
++    "src": "releases/1.1"
+ }

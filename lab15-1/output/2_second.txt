@@ -1,0 +1,2 @@
+web1                       : ok=15   changed=0    unreachable=0    failed=0
+web2                       : ok=15   changed=0    unreachable=0    failed=0

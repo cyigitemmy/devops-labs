@@ -1,0 +1,16 @@
+TASK [noticeboard : Choose the version] **************************************
+changed: [web1]
+RUNNING HANDLER [noticeboard : Restart the noticeboard] **********************
+changed: [web1]
+TASK [noticeboard : Wait until the right version answers] ********************
+fatal: [web1]: FAILED! => {"attempts": 8, "changed": false, "connection": "clo
+TASK [noticeboard : Go back to the version before] ***************************
+changed: [web1]
+TASK [noticeboard : Start the version before] ********************************
+changed: [web1]
+TASK [noticeboard : Stop here, so that no other server is touched] ***********
+fatal: [web1]: FAILED! => {"changed": false, "msg": "1.2 fails, web1 is back"}
+...
+door                       : ok=5    changed=0    unreachable=0    failed=0
+web1                       : ok=20   changed=6    unreachable=0    failed=1
+web2                       : ok=5    changed=0    unreachable=0    failed=0

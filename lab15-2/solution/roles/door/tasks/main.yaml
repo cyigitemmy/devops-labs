@@ -1,0 +1,12 @@
+- name: Describe the way to the web servers
+  ansible.builtin.template:
+    src: door.conf.j2
+    dest: /etc/nginx/conf.d/door.conf
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Start nginx now, and at every boot
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true

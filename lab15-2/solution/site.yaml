@@ -1,0 +1,15 @@
+- name: Every server
+  hosts: all
+  become: true
+  roles: [base]
+
+- name: The noticeboard, one server after another
+  hosts: web
+  become: true
+  serial: 1
+  roles: [noticeboard]
+
+- name: The door
+  hosts: doors
+  become: true
+  roles: [door]

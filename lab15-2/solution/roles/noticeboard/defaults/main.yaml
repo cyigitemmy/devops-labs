@@ -1,0 +1,3 @@
+noticeboard_port: 8090
+# noticeboard_version, noticeboard_code and noticeboard_token have no normal
+# value. If one is missing, the play must stop.

@@ -1,0 +1,60 @@
+- name: Create the user of the service
+  ansible.builtin.user:
+    name: noticeboard
+    system: true
+    create_home: false
+    shell: /usr/sbin/nologin
+
+- name: Create the folders
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - "/opt/noticeboard/releases/{{ noticeboard_version }}"
+    - /etc/noticeboard
+    - /srv/noticeboard
+
+- name: Copy the program
+  ansible.builtin.copy:
+    src: "app/{{ noticeboard_version }}/app.py"
+    dest: "/opt/noticeboard/releases/{{ noticeboard_version }}/app.py"
+    mode: "0644"
+
+- name: Copy the notices
+  ansible.builtin.copy:
+    src: notices/
+    dest: /srv/noticeboard/
+    mode: "0644"
+
+- name: Write the settings
+  ansible.builtin.template:
+    src: settings.env.j2
+    dest: /etc/noticeboard/settings.env
+    mode: "0644"
+  notify: Restart the noticeboard
+
+- name: Write the password of the staff
+  ansible.builtin.copy:
+    content: "{{ noticeboard_token }}\n"
+    dest: /etc/noticeboard/staff-token
+    mode: "0600"
+  no_log: true
+  notify: Restart the noticeboard
+
+- name: Describe the service
+  ansible.builtin.copy:
+    src: noticeboard.service
+    dest: /etc/systemd/system/noticeboard.service
+    mode: "0644"
+  notify: Restart the noticeboard
+
+- name: Describe the page for nginx
+  ansible.builtin.template:
+    src: noticeboard.conf.j2
+    dest: /etc/nginx/conf.d/noticeboard.conf
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Choose the version, and prove it
+  ansible.builtin.import_tasks: release.yaml

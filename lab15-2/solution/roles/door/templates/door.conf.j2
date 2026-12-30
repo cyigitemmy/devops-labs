@@ -1,0 +1,16 @@
+# {{ ansible_managed }}
+upstream web {
+    # max_fails=0: ask a server again at once. Normally, nginx avoids it for ten
+    # seconds after an error, and in this time the next one may restart.
+{% for name in groups['web'] %}
+    server {{ hostvars[name].ansible_host }}:80 max_fails=0;    # {{ name }}
+{% endfor %}
+}
+server {
+    listen 80 default_server;
+    location / {
+        proxy_pass http://web;
+        proxy_next_upstream error timeout http_502 http_503;
+        proxy_connect_timeout 2s;
+    }
+}

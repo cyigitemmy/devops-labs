@@ -1,0 +1,7 @@
+web:
+  hosts:
+    web1: { ansible_host: 10.15.0.11 }
+    web2: { ansible_host: 10.15.0.12 }
+doors:
+  hosts:
+    door: { ansible_host: 10.15.0.10 }

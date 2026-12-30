@@ -53,6 +53,8 @@ Do your own work in the `work` folder. Git ignores it.
 | `lab13-2` | 13.2 Autoscaling, and a node that is emptied for a repair |
 | `lab14-1` | 14.1 Terraform: one module, two schools |
 | `lab14-2` | 14.2 Terraform: a network, servers and a shared state (AWS, or the training cloud) |
+| `lab15-1` | 15.1 Ansible: two servers from one description |
+| `lab15-2` | 15.2 Ansible: roles, an encrypted secret, and releases by Jenkins |
 | `fees-desk` | Source code of the sample application |
 
 | File | Purpose |
