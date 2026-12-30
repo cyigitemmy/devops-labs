@@ -1,0 +1,11 @@
+# Settings that are no secret. Everybody may read them.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fees
+data:
+  SCHOOL_CODE: SCH-0000
+  DB_HOST: db
+  DB_NAME: fees
+  DB_USER: fees
+  QUEUE_HOST: queue

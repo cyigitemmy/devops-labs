@@ -1,0 +1,10 @@
+$ kubectl get pods
+NAME                      READY   STATUS              RESTARTS     AGE
+api-5f7cc89568-dtw7q      0/1     CrashLoopBackOff    1 (8s ago)   13s
+api-5f7cc89568-tdcsg      0/1     CrashLoopBackOff    1 (8s ago)   13s
+db-c775b5f5-v5k7g         0/1     ContainerCreating   0            13s
+queue-57944b7968-4zzmf    1/1     Running             0            13s
+web-7f8f67d4d4-ckw7m      0/1     ContainerCreating   0            13s
+web-7f8f67d4d4-gq8gg      1/1     Running             0            13s
+web-7f8f67d4d4-p6nm2      1/1     Running             0            13s
+worker-5456bd57bb-tn5nq   1/1     Running             0            12s

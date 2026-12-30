@@ -1,0 +1,11 @@
+$ ../lab12-1/check.sh ada-dev
+PASS  [1]  the page shows your school code, from the ConfigMap
+PASS  [1]  the password comes from the Secret, and is in none of your files
+PASS  [2]  all five parts are ready, and web has three pods
+PASS  [1]  the probes ask the right questions
+PASS  [1]  every part asks for its share, and has a limit for memory
+PASS  [1]  web is the only door to the outside, at port 30080
+PASS  [1]  a payment went through api, queue, worker and db
+PASS  [1]  version 1.3.2 is live, and 1.3.0 was there before
+PASS  [1]  tried: a release that could not start was taken back
+Score 10/10   ada-dev

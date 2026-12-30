@@ -1,0 +1,5 @@
+$ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8000/
+502
+$ kubectl logs deployment/api --tail=2
+ERROR ERROR: relation "payments" does not exist
+  Position: 42

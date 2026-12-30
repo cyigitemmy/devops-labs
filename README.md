@@ -47,6 +47,8 @@ Do your own work in the `work` folder. Git ignores it.
 | `lab10-2` | 10.2 A private network and a server (AWS, or the training cloud) |
 | `lab11-1` | 11.1 A service that survives the loss of a server (AWS, or the training cloud) |
 | `lab11-2` | 11.2 Continuous deployment with a canary and rollback (Jenkins) |
+| `lab12-1` | 12.1 Fees Desk on a Kubernetes cluster of three nodes |
+| `lab12-2` | 12.2 Storage, backup and one front door (Gateway API) |
 | `fees-desk` | Source code of the sample application |
 
 | File | Purpose |

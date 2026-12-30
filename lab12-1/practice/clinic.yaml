@@ -1,0 +1,49 @@
+# Five sick pods. Find the illness of each one from the outside.
+apiVersion: v1
+kind: Pod
+metadata: { name: amina }
+spec:
+  containers:
+    - { name: main, image: "localhost:5000/fees-web:1.33.0" }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: bola }
+spec:
+  containers:
+    - name: main
+      image: redis:8-alpine
+      env:
+        - name: PASSWORD
+          valueFrom: { secretKeyRef: { name: fees-dbs, key: DB_PASSWORD } }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: chidi }
+spec:
+  containers:
+    - name: main
+      image: redis:8-alpine
+      resources: { requests: { memory: 500Gi } }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: danjuma }
+spec:
+  containers:
+    - name: main
+      image: redis:8-alpine
+      command: [tail, /dev/zero]
+      resources: { limits: { memory: 32Mi } }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: esther }
+spec:
+  containers:
+    - name: main
+      image: redis:8-alpine
+      command: [redis-server, --port, "6380"]
+      readinessProbe:
+        tcpSocket: { port: 6379 }
+        periodSeconds: 5

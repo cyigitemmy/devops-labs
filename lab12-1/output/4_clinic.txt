@@ -1,0 +1,7 @@
+$ kubectl -n clinic get pods
+NAME      READY   STATUS                       RESTARTS      AGE
+amina     0/1     ImagePullBackOff             0             50s
+bola      0/1     CreateContainerConfigError   0             50s
+chidi     0/1     Pending                      0             50s
+danjuma   0/1     OOMKilled                    3 (34s ago)   50s
+esther    0/1     Running                      0             50s

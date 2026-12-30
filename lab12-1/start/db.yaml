@@ -1,0 +1,37 @@
+# The database, for the time being without a disk of its own (Laboratory 12.2).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+spec:
+  replicas: 1
+  strategy: { type: Recreate }      # never two databases on the same data
+  selector:
+    matchLabels: { app: db }
+  template:
+    metadata:
+      labels: { app: db }
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          ports: [{ containerPort: 5432 }]
+          env:
+            - { name: POSTGRES_DB, value: fees }
+            - { name: POSTGRES_USER, value: fees }
+            - name: POSTGRES_PASSWORD
+              valueFrom: { secretKeyRef: { name: fees-db, key: DB_PASSWORD } }
+          readinessProbe:
+            exec: { command: [pg_isready, -h, 127.0.0.1, -U, fees, -d, fees] }
+            periodSeconds: 5
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+spec:
+  selector: { app: db }
+  ports: [{ port: 5432 }]

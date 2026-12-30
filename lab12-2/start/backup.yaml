@@ -1,0 +1,44 @@
+# A backup of the database every night at 01:30, on a disk of its own.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: backups
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 1Gi } }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: backup
+spec:
+  schedule: "30 1 * * *"
+  timeZone: Africa/Lagos
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: backup
+              image: postgres:17-alpine
+              command: [sh, -euc]
+              args:
+                - |
+                  file=/backups/fees-$(date +%F-%H%M%S).sql
+                  pg_dump -h db -U fees fees > "$file"
+                  grep -q "PostgreSQL database dump complete" "$file"
+                  ls -t /backups/*.sql | tail -n +8 | xargs -r rm   # keep seven
+                  ls -l /backups
+              env:
+                - name: PGPASSWORD
+                  valueFrom: { secretKeyRef: { name: fees-db, key: DB_PASSWORD } }
+              volumeMounts: [{ name: backups, mountPath: /backups }]
+              resources:
+                requests: { cpu: 50m, memory: 64Mi }
+                limits: { memory: 128Mi }
+          volumes:
+            - name: backups
+              persistentVolumeClaim: { claimName: backups }

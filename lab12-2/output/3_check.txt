@@ -1,0 +1,11 @@
+$ ../lab12-2/check.sh ada-dev
+PASS  [2]  the database is a StatefulSet with a disk of its own
+PASS  [1]  tried: the payments are older than the pod of the database
+PASS  [1]  a backup was made and has succeeded
+PASS  [1]  a backup is planned for every night, 01:30 in Lagos
+PASS  [1]  the Gateway is accepted and works
+PASS  [1]  the Gateway is the only door to the outside
+PASS  [1]  fees.localhost shows your school, always with version 1.3.2
+PASS  [1]  next.localhost shows the next version
+PASS  [1]  a name that nobody knows gets 404
+Score 10/10   ada-dev

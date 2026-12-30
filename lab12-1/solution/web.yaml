@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: web }       # these pods are mine
+  template:                         # the plan of one pod
+    metadata:
+      labels: { app: web }
+    spec:
+      containers:
+        - name: web
+          image: localhost:5000/fees-web:1.3.0
+          ports: [{ containerPort: 8080 }]
+          env:
+            - { name: API_HOST, value: api }
+            - { name: VERSION, value: "1.3.0" }
+            - name: SCHOOL_CODE
+              valueFrom: { configMapKeyRef: { name: fees, key: SCHOOL_CODE } }
+          readinessProbe:           # may it receive users?
+            httpGet: { path: /health, port: 8080 }
+            periodSeconds: 5
+          livenessProbe:            # must it be started again?
+            httpGet: { path: /health, port: 8080 }
+            periodSeconds: 10
+          lifecycle:
+            preStop: { sleep: { seconds: 5 } }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 128Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  type: NodePort
+  selector: { app: web }
+  ports: [{ port: 80, targetPort: 8080, nodePort: 30080 }]

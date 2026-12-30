@@ -5,6 +5,10 @@ const { page } = require('./page.js');
 const API = `http://${process.env.API_HOST || 'api'}:8081`;
 const SCHOOL = process.env.SCHOOL_CODE || 'NOT-SET';
 const VERSION = process.env.VERSION || 'dev';
+// A new connection for each request: a kept one may lead to a copy of the API that
+// has just been replaced, and the request would fail.
+const ask = (options = {}) =>
+  fetch(`${API}/payments`, { ...options, headers: { connection: 'close' } });
 const server = http.createServer(async (req, res) => {
   res.setHeader('X-Version', VERSION);
   try {
@@ -13,12 +17,12 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && req.url === '/payments') {
       let body = '';
       for await (const chunk of req) body += chunk;
-      const r = await fetch(`${API}/payments`, { method: 'POST', body });
+      const r = await ask({ method: 'POST', body });
       if (r.status !== 201) { res.statusCode = r.status; return res.end(await r.text()); }
       res.writeHead(303, { Location: '/' });
       return res.end();
     }
-    const r = await fetch(`${API}/payments`);
+    const r = await ask();
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.end(page(SCHOOL, await r.json(), url.searchParams.get('family')));
   } catch (e) {
