@@ -1,0 +1,9 @@
+NAME                     CPU(cores)   MEMORY(bytes)
+api-f78759dff-mpxcn      3m           46Mi
+api-f78759dff-sfw9b      3m           46Mi
+db-0                     9m           34Mi
+queue-55f5797c89-jdv2b   3m           6Mi
+web-5f55cb69fd-6lvt7     1m           27Mi
+web-5f55cb69fd-9j5ng     1m           27Mi
+web-5f55cb69fd-wgdbc     1m           27Mi
+worker-5cfc5749f-hcf8f   2m           25Mi

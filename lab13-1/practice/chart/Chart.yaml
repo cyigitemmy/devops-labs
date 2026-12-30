@@ -1,0 +1,4 @@
+apiVersion: v2
+name: notice
+description: Practice Set, exercise 3. This chart has three faults.
+version: 0.1.0

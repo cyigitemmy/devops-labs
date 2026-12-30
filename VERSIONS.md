@@ -20,9 +20,11 @@
 | AWS CLI | 2.44.10 | Chapters 10 and 11 |
 | Training cloud (Moto) | `motoserver/moto:5.2.7` | Chapters 10 and 11 |
 | nginx image | `nginx:1.30-alpine` | Chapter 11 |
-| kind | 0.33.0 | Chapter 12 |
-| Kubernetes and `kubectl` | 1.37.0 | Chapter 12 |
+| kind | 0.33.0 | Chapters 12 and 13 |
+| Kubernetes and `kubectl` | 1.37.0 | Chapters 12 and 13 |
 | Envoy Gateway | 1.10.1 | Chapter 12 |
+| Helm | 4.3.3 | Chapter 13 |
+| Metrics Server | 0.9.2 | Chapter 13 |
 | Gitea image | `gitea/gitea:29.0.0-rootless` | Chapter 9 |
 | SonarQube images | `sonarqube:26.12.0.136340-community`, `sonarsource/sonar-scanner-cli:12` | Chapter 9 |
 
@@ -31,9 +33,9 @@ Corrections and updates are recorded here, newest first:
 - 29 December 2026: the book grew from 16 to 20 chapters, so folders were renamed:
   `lab03-2` is now `lab05-2`, and `lab05-1` and `lab05-2` are now `lab08-1` and
   `lab08-2`. Laboratories 2.1 to 5.1, 5.3, 6.1, 6.2, 7.1, 7.2, 9.1 to 9.3, 10.1, 10.2,
-  11.1, 11.2, 12.1 and 12.2 were added. Laboratories 10.1, 10.2 and 11.1 were
+  11.1, 11.2, 12.1, 12.2, 13.1 and 13.2 were added. Laboratories 10.1, 10.2 and 11.1 were
   tested in the training cloud, and not yet in a real AWS account.
-- Kubernetes 1.38 appeared on 16 December 2026. Chapter 12 uses 1.37, because kind 0.33.0
+- Kubernetes 1.38 appeared on 16 December 2026. Chapters 12 and 13 use 1.37, because kind 0.33.0
   brings this version. Nothing in the laboratories depends on the difference.
 - 28 December 2026: the checker for Laboratory 8.2 no longer accepts a container
   that runs an older image. If its first check fails, run `docker compose up -d`.

@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  labels: { app: {{ .Release.Name }}, chart: {{ .Chart.Name }} }
+spec:
+  {{- if not .Values.autoscale.enabled }}
+  replicas: {{ .Values.replicas }}
+  {{- end }}
+  selector:
+    matchLabels: { app: {{ .Release.Name }} }
+  template:
+    metadata:
+      labels: { app: {{ .Release.Name }} }
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: {{ .Values.user }}
+        seccompProfile: { type: RuntimeDefault }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          matchLabelKeys: [pod-template-hash]   # only pods of one version
+          labelSelector: { matchLabels: { app: {{ .Release.Name }} } }
+      containers:
+        - name: {{ .Release.Name }}
+          image: {{ required "no image" .Values.image }}:{{ .Values.tag }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ALL] }
+          envFrom:
+            - configMapRef: { name: fees }
+            {{- if .Values.secret }}
+            - secretRef: { name: fees-db }
+            {{- end }}
+          env:
+            - { name: VERSION, value: {{ .Values.tag | quote }} }
+            {{- range $name, $value := .Values.env }}
+            - { name: {{ $name }}, value: {{ $value | quote }} }
+            {{- end }}
+          {{- if .Values.port }}
+          ports: [{ containerPort: {{ .Values.port }} }]
+          readinessProbe:
+            {{- if eq .Values.check "http" }}
+            httpGet: { path: /health, port: {{ .Values.port }} }
+            {{- else }}
+            tcpSocket: { port: {{ .Values.port }} }
+            {{- end }}
+            periodSeconds: 5
+            failureThreshold: 12        # a neighbour may need a minute to move
+          livenessProbe:
+            tcpSocket: { port: {{ .Values.port }} }
+            initialDelaySeconds: 10
+          lifecycle:
+            preStop: { sleep: { seconds: 5 } }
+          {{- end }}
+          resources:
+            requests: { cpu: {{ .Values.cpu }}, memory: {{ .Values.memory }} }
+            limits: { memory: {{ .Values.memoryLimit }} }

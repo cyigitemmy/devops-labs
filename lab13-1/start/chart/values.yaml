@@ -1,0 +1,15 @@
+# What every program gets, if its own file says nothing else.
+image: ""                 # for example localhost:5000/fees-web
+tag: ""
+user: 10001               # never 0, which is root
+replicas: 1
+port: 0                   # 0: nobody calls it, so no Service and no probes
+nodePort: 0               # only for a door to the outside
+check: http               # http asks /health; tcp asks only for a connection
+secret: false             # does it need the password of the database?
+env: {}
+cpu: 50m
+memory: 64Mi
+memoryLimit: 128Mi
+spare: 0                  # so many pods must stay during maintenance
+autoscale: { enabled: false, min: 2, max: 6, cpu: 60 }

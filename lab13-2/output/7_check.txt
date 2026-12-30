@@ -1,0 +1,10 @@
+PASS  [1]  the cluster measures its pods
+PASS  [2]  the page has an autoscaler of the chart: 2 to 6 pods, 60 % CPU
+PASS  [1]  tried in the last hour: more pods under load
+PASS  [1]  tried in the last hour: fewer pods afterwards
+PASS  [1]  web and api keep one pod during maintenance, and have two
+PASS  [1]  the DNS of the cluster keeps one pod, too
+PASS  [1]  one worker is closed and empty
+PASS  [1]  every program runs, and the page shows a payment
+PASS  [1]  the rules of Laboratory 13.1 are still in force
+Score 10/10   ada-dev

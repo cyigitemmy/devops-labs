@@ -1,0 +1,3 @@
+school: Ogbomoso Grammar School
+replicas: 2
+colours: { header: navy, text: black }

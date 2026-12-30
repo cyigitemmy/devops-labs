@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}
+data:
+  school: {{ .Values.School }}
+  replicas: {{ .Values.replicas }}
+  colours: |
+{{ toYaml .Values.colours }}

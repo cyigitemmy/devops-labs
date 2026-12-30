@@ -1,0 +1,5 @@
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+web    11/20   11           11          3m50s
+
+Error creating: pods "web-5f55cb69fd-ngz6p" is forbidden: exceeded quota:
+fees, requested: pods=1, used: pods=16, limited: pods=16

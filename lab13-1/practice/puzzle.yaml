@@ -1,0 +1,38 @@
+# Practice Set, exercise 1. What may Chinedu, Halima and Tunde do?
+apiVersion: v1
+kind: Namespace
+metadata: { name: results }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: { name: reader }
+rules:
+  - apiGroups: [""]
+    resources: [pods, configmaps]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: chinedu-reads, namespace: results }
+subjects: [{ kind: User, name: chinedu, apiGroup: rbac.authorization.k8s.io }]
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: reader }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: { name: halima-reads }
+subjects: [{ kind: User, name: halima, apiGroup: rbac.authorization.k8s.io }]
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: reader }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: starter, namespace: results }
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: tunde-starts, namespace: results }
+subjects: [{ kind: User, name: tunde, apiGroup: rbac.authorization.k8s.io }]
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: starter }

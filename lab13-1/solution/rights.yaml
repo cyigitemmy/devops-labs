@@ -1,0 +1,51 @@
+# Two accounts for this namespace only.
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: support, namespace: fees }
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: deployer, namespace: fees }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: support, namespace: fees }
+rules:                               # looking, and nothing else
+  - apiGroups: [""]
+    resources: [pods, pods/log, services, events]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments, replicasets, statefulsets]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: support, namespace: fees }
+subjects: [{ kind: ServiceAccount, name: support, namespace: fees }]
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: support }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: deployer, namespace: fees }
+rules:                               # what the chart contains
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [""]
+    resources: [services, secrets]   # Helm keeps its history in Secrets
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [autoscaling]
+    resources: [horizontalpodautoscalers]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [policy]
+    resources: [poddisruptionbudgets]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [apps, ""]
+    resources: [replicasets, pods]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: deployer, namespace: fees }
+subjects: [{ kind: ServiceAccount, name: deployer, namespace: fees }]
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: deployer }

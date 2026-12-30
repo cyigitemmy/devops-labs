@@ -1,0 +1,6 @@
+NAME   MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+api    2               N/A               0                     6m
+web    1               N/A               1                     6m
+
+error when evicting pods/"api-787c76c7dd-dmlmt" -n "fees" (will retry after
+5s): Cannot evict pod as it would violate the pod's disruption budget.

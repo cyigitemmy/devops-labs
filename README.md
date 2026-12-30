@@ -49,6 +49,8 @@ Do your own work in the `work` folder. Git ignores it.
 | `lab11-2` | 11.2 Continuous deployment with a canary and rollback (Jenkins) |
 | `lab12-1` | 12.1 Fees Desk on a Kubernetes cluster of three nodes |
 | `lab12-2` | 12.2 Storage, backup and one front door (Gateway API) |
+| `lab13-1` | 13.1 One Helm chart for many programs, access rights and closed networks |
+| `lab13-2` | 13.2 Autoscaling, and a node that is emptied for a repair |
 | `fees-desk` | Source code of the sample application |
 
 | File | Purpose |

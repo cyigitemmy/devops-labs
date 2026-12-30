@@ -1,0 +1,5 @@
+NAME    REVISION  STATUS    CHART
+api     1         deployed  fees-service-1.0.0
+queue   1         deployed  fees-service-1.0.0
+web     1         deployed  fees-service-1.0.0
+worker  1         deployed  fees-service-1.0.0

@@ -1,0 +1,26 @@
+# The rules of the house, before anybody moves in.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: fees
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ResourceQuota             # for the whole namespace
+metadata: { name: fees, namespace: fees }
+spec:
+  hard:
+    pods: "16"
+    requests.cpu: "2"
+    requests.memory: 2Gi
+    limits.memory: 4Gi
+---
+apiVersion: v1
+kind: LimitRange                # for a container that says nothing itself
+metadata: { name: fees, namespace: fees }
+spec:
+  limits:
+    - type: Container
+      defaultRequest: { cpu: 50m, memory: 64Mi }
+      default: { memory: 128Mi }

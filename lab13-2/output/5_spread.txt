@@ -1,0 +1,8 @@
+POD                      NODE
+api-787c76c7dd-dmlmt     devops-worker
+api-787c76c7dd-hwlsk     devops-worker2
+db-0                     devops-worker
+queue-55f5797c89-qd6x9   devops-worker
+web-8cdd97887-bjvcg      devops-worker2
+web-8cdd97887-nrlm5      devops-worker
+worker-5cfc5749f-hcf8f   devops-worker

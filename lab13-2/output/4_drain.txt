@@ -1,0 +1,10 @@
+node/devops-worker2 cordoned
+evicting pod kube-system/metrics-server-79cbdf957d-x949q
+evicting pod fees/queue-55f5797c89-jdv2b
+evicting pod fees/api-f78759dff-mpxcn
+evicting pod fees/web-5f55cb69fd-jxmd8
+pod/metrics-server-79cbdf957d-x949q evicted
+pod/queue-55f5797c89-jdv2b evicted
+pod/web-5f55cb69fd-jxmd8 evicted
+pod/api-f78759dff-mpxcn evicted
+node/devops-worker2 drained

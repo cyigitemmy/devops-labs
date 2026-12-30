@@ -1,0 +1,7 @@
+image: redis
+tag: 8-alpine
+user: 999
+port: 6379
+check: tcp
+memory: 32Mi
+memoryLimit: 64Mi

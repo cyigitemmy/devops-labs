@@ -1,0 +1,4 @@
+apiVersion: v2
+name: fees-service
+description: One program of Fees Desk. The same chart serves all of them.
+version: 1.0.0            # the version of this chart, not of the program

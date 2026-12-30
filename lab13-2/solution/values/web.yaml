@@ -1,0 +1,8 @@
+image: localhost:5000/fees-web
+tag: 1.3.2
+user: 1000
+autoscale: { enabled: true, min: 2, max: 6, cpu: 60 }
+spare: 1
+port: 8080
+nodePort: 30080
+env: { API_HOST: api }

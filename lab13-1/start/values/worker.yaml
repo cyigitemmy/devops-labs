@@ -1,0 +1,3 @@
+image: localhost:5000/fees-worker
+tag: 1.3.0
+secret: true

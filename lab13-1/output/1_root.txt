@@ -1,0 +1,8 @@
+Error from server (Forbidden): pods "toolbox" is forbidden: violates
+PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container
+"toolbox" must set securityContext.allowPrivilegeEscalation=false),
+unrestricted capabilities (container "toolbox" must set
+securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or
+container "toolbox" must set securityContext.runAsNonRoot=true),
+seccompProfile (pod or container "toolbox" must set
+securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
