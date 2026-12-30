@@ -1,0 +1,7 @@
+PASS  [4]  the network and the servers are right (checker of Laboratory 10.2)
+PASS  [2]  the plan has nothing to do: description and cloud agree
+PASS  [1]  the state lies in the bucket, and not in this folder
+PASS  [1]  the bucket keeps old versions, and is closed to the public
+PASS  [1]  two people cannot change the network at the same time
+PASS  [1]  a door that somebody opens by hand would be noticed
+Score 10/10   ada-dev

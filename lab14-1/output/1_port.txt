@@ -1,0 +1,5 @@
+  # module.school["girls"].docker_container.web must be replaced
+      ~ ports {
+          ~ external = 8102 -> 8103 # forces replacement
+        }
+Plan: 1 to add, 0 to change, 1 to destroy.

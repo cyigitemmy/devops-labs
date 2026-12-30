@@ -1,0 +1,9 @@
+Error: Error acquiring the state lock
+...
+Lock Info:
+  ID:        05a91ff3-8157-d188-86cf-6e138290a84e
+  Path:      fees-state-3559-123456789012/network/terraform.tfstate
+  Operation: OperationTypeApply
+  Who:       root@vm
+  Version:   1.17.3
+  Created:   2026-12-30 18:48:24.15805352 +0000 UTC

@@ -1,0 +1,4 @@
+  run "the_page_is_open_on_this_machine_only"... pass
+  run "a_name_with_a_space_is_refused"... pass
+tests/school.tftest.hcl... pass
+Success! 2 passed, 0 failed.

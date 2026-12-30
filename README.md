@@ -51,6 +51,8 @@ Do your own work in the `work` folder. Git ignores it.
 | `lab12-2` | 12.2 Storage, backup and one front door (Gateway API) |
 | `lab13-1` | 13.1 One Helm chart for many programs, access rights and closed networks |
 | `lab13-2` | 13.2 Autoscaling, and a node that is emptied for a repair |
+| `lab14-1` | 14.1 Terraform: one module, two schools |
+| `lab14-2` | 14.2 Terraform: a network, servers and a shared state (AWS, or the training cloud) |
 | `fees-desk` | Source code of the sample application |
 
 | File | Purpose |

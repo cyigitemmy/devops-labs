@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs every author's test. Needs Docker, Python 3, and free ports 4566, 5000, 8000, 8080, 8090 and 8092.
+# Runs every author's test. Needs Docker, Python 3, and free ports 4566, 5000, 8000, 8080, 8090, 8092, 8101 and 8102.
 # Usage: ./run-all-tests.sh [pattern], for example "lab08*". Without one: all.
 cd "$(dirname "$0")" || exit 1
 bad=0; out=$(mktemp)

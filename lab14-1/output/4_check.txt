@@ -1,0 +1,9 @@
+PASS  [2]  two schools or more run, all from the one module 'school'
+PASS  [2]  the plan has nothing to do: description and reality agree
+PASS  [1]  each page shows its own code, and a payment with a receipt
+PASS  [1]  only the pages have a door, and only on this machine
+PASS  [1]  tried: a database has got a new container, and kept its data
+PASS  [1]  Terraform refuses to destroy the data
+PASS  [1]  the versions of Terraform and of the provider are fixed
+PASS  [1]  the description is in Git, and no state and no password
+Score 10/10   ada-dev

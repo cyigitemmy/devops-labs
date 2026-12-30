@@ -1,0 +1,5 @@
+Error: Instance cannot be destroyed
+
+Resource module.school["girls"].docker_volume.data has
+lifecycle.prevent_destroy set, but the plan calls for this resource to be
+destroyed.
