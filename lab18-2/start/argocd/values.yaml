@@ -1,0 +1,11 @@
+# Argo CD, as small as it can be. No logins from outside, no notices.
+dex: { enabled: false }
+notifications: { enabled: false }
+redis: { image: { repository: docker.io/library/redis, tag: 8-alpine } }
+configs:
+  params:
+    server.insecure: true               # we only open it on this machine
+    # If a change by hand comes back again and again, Argo CD waits longer and longer
+    # before it repairs, up to five minutes. For our experiments, ten seconds are enough.
+    controller.self.heal.backoff.cap.seconds: "10"
+  cm: { timeout.reconciliation: 60s, timeout.reconciliation.jitter: 0s }

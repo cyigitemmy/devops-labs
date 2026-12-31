@@ -1,0 +1,7 @@
+NAME       SYNC STATUS   HEALTH STATUS
+api        Synced        Healthy
+platform   Synced        Healthy
+queue      Synced        Healthy
+root       Synced        Healthy
+web        Synced        Healthy
+worker     Synced        Healthy

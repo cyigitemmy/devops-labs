@@ -1,0 +1,12 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: { name: platform, namespace: argocd }
+spec:
+  project: default
+  source:
+    repoURL: http://git.local:3000/USERNAME/fees-prod.git
+    targetRevision: main
+    path: platform
+  destination: { server: "https://kubernetes.default.svc", namespace: fees }
+  syncPolicy:
+    automated: { selfHeal: true, prune: true }

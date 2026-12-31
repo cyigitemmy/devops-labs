@@ -1,0 +1,8 @@
+PASS  [1]  main looks for secrets and weak libraries before it builds anything
+PASS  [2]  a request with a secret was stopped, and passed later
+PASS  [2]  a request with a weak library was stopped, and passed later
+PASS  [1]  the whole history is free of secrets
+PASS  [1]  no serious weakness in our libraries (PostgreSQL driver 42.7.15)
+PASS  [2]  release 1.2.4: 3 of 3 images are signed, 3 have a list of contents
+PASS  [1]  the private key is in Jenkins, and not in the project
+Score 10/10   ada-dev

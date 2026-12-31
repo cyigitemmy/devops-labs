@@ -1,0 +1,4 @@
+admission webhook "ivpol.validate.kyverno.svc-fail-finegrained-only-signed"
+denied the request: Policy only-signed failed: This image has no signature
+of ours.; verification details: image "registry.local/fees-web:1.3.1", attestor
+"release": failed to verify cosign signatures: no signatures found.

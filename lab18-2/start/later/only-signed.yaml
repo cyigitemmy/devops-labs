@@ -1,0 +1,34 @@
+# In the namespace fees, an image from our registry starts only with our signature.
+apiVersion: policies.kyverno.io/v1
+kind: ImageValidatingPolicy
+metadata: { name: only-signed }
+spec:
+  validationActions: [Deny]
+  failurePolicy: Fail                   # if nobody can check, nothing starts
+  webhookConfiguration: { timeoutSeconds: 15 }
+  # Only check, do not write. Argo CD would undo a change that is not in Git.
+  validationConfigurations: { mutateDigest: false, verifyDigest: false }
+  matchConstraints:
+    namespaceSelector:
+      matchLabels: { kubernetes.io/metadata.name: fees }
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+  matchImageReferences:
+    - glob: "registry.local/*"
+  attestors:
+    - name: release
+      cosign:
+        ctlog: { insecureIgnoreTlog: true, insecureIgnoreSCT: true }
+        key:
+          data: |
+            -----BEGIN PUBLIC KEY-----
+            here comes your public key
+            -----END PUBLIC KEY-----
+  validations:
+    - expression: >-
+        images.containers.map(image,
+          verifyImageSignatures(image, [attestors.release])).all(n, n > 0)
+      message: This image has no signature of ours.

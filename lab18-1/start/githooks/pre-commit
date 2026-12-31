@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Git calls this before each commit. If it fails, there is no commit.
+exec ./scripts/guard.sh staged

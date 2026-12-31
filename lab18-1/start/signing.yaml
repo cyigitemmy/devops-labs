@@ -1,0 +1,8 @@
+# Added to compose.yaml: the key for signatures, for Jenkins only.
+services:
+  jenkins:
+    secrets: [cosign_key, cosign_password]
+
+secrets:
+  cosign_key: { file: ./secrets/cosign_key }
+  cosign_password: { file: ./secrets/cosign_password }

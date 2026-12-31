@@ -1,0 +1,26 @@
+# One pattern, four Applications
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata: { name: services, namespace: argocd }
+spec:
+  goTemplate: true
+  generators:
+    - list:
+        elements:
+          [{ name: queue }, { name: api }, { name: worker }, { name: web }]
+  template:
+    metadata: { name: "{{.name}}" }
+    spec:
+      project: default
+      source:
+        repoURL: http://git.local:3000/USERNAME/fees-prod.git
+        targetRevision: main
+        path: chart
+        helm: { valueFiles: ["../values/{{.name}}.yaml"] }
+      destination: { server: "https://kubernetes.default.svc", namespace: fees }
+      syncPolicy:
+        automated: { selfHeal: true, prune: true }
+        retry:
+          limit: 10
+          backoff: { duration: 10s, maxDuration: 1m }
+          refresh: true                 # try the newest commit, not the old one

@@ -1,0 +1,8 @@
+PASS  [2]  six applications are in step with Git, and healthy: 6 of 6
+PASS  [1]  what is deleted in Git, is deleted in the cluster
+PASS  [1]  a commit brought 1.3.2, and git revert took a release back
+PASS  [2]  a change by hand is undone, after 1 s
+PASS  [2]  a signed image may start, and an image without a signature may not
+PASS  [1]  Argo CD may read the repository, and not write
+PASS  [1]  no password and no private key lies in Git
+Score 10/10   ada-dev

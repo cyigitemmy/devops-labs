@@ -59,6 +59,8 @@ Do your own work in the `work` folder. Git ignores it.
 | `lab16-2` | 16.2 Python: backup and restore of disks with boto3 (AWS, or the training cloud) |
 | `lab17-1` | 17.1 Prometheus and Grafana: a cluster under observation |
 | `lab17-2` | 17.2 Alerts, mails and logs: an application that says when it needs help |
+| `lab18-1` | 18.1 A pipeline that refuses: secrets, weak libraries, signed images |
+| `lab18-2` | 18.2 GitOps with Argo CD: a cluster that looks after itself |
 | `fees-desk` | Source code of the sample application |
 
 | File | Purpose |

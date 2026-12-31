@@ -1,0 +1,8 @@
+          - string:
+              scope: GLOBAL
+              id: cosign-key
+              secret: "${cosign_key}"
+          - string:
+              scope: GLOBAL
+              id: cosign-password
+              secret: "${cosign_password}"

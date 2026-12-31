@@ -1,0 +1,10 @@
+Finding:     REDACTED
+Secret:      REDACTED
+RuleID:      twilio-api-key
+File:        worker/reminder.py
+Line:        3
+Commit:      9cfd86f9d217b08a853fc4f56e5cb0daeecddf03
+Author:      bayo
+Date:        2026-12-31T06:33:56Z
+6:36AM INF 12 commits scanned.
+6:36AM WRN leaks found: 1
