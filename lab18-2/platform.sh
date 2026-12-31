@@ -61,7 +61,7 @@ git_server() {  # git_server <username>
 
 repository() {  # repository <username>: the folder gitops, as the first commit
   code=$(printf 'SCH-%04d' $(($(printf '%s' "$1" | cksum | cut -d' ' -f1) % 10000)))
-  mkdir gitops; cp -r "$here/start/." gitops/
+  mkdir -p gitops/platform; cp -r "$here/start/." gitops/
   cp "$labs"/lab13-1/start/{namespace,config,db}.yaml "$labs/lab13-1/solution/network.yaml" gitops/platform/
   cp -r "$labs/lab13-1/start/chart" "$labs/lab13-1/start/values" gitops/
   cp "$labs"/lab13-1/solution/chart/templates/* gitops/chart/templates/

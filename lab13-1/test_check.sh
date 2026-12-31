@@ -81,7 +81,7 @@ if [ -z "${THEN:-}" ]; then
   grep -q "exceeded quota" "$t/quota" || { echo "WRONG no quota message"; bad=1; }; keepout "$t/quota" quota.txt
   kubectl get deployment web | tee "$t/web"; keepout "$t/web" fault.txt
   expect 13-1 9 "the planted fault"
-  helm rollback web --wait >/dev/null || bad=1; settled; expect 13-1 10 "taken back"
+  helm rollback web --wait >/dev/null || bad=1; settled; sleep 6; expect 13-1 10 "taken back"
   kubectl create rolebinding easy --clusterrole=edit --serviceaccount=fees:support >/dev/null; expect 13-1 9 "support may do too much"
   kubectl delete rolebinding easy >/dev/null
   kubectl create clusterrolebinding easy --clusterrole=cluster-admin --serviceaccount=fees:deployer >/dev/null; expect 13-1 9 "deployer rules the cluster"

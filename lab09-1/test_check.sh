@@ -17,7 +17,11 @@ expect() {  # expect <laboratory, such as 09-1> <score> <case> [username]
   [ -z "${OUT:-}" ] || echo "$out" > "$OUT/check$1-$got.txt"
   if [ "${got:-none}" = "$2" ]; then echo "ok    $1 $3: $got/10"
   else echo "WRONG $1 $3: ${got:-none}, expected $2"; echo "$out"; bad=1; fi; }
-say() { if [ "$1" = "$2" ]; then echo "ok    $3"; else echo "WRONG $3: $2, expected $1"; bad=1; fi; }
+say() { if [ "$1" = "$2" ]; then echo "ok    $3"; else echo "WRONG $3: $2, expected $1"; bad=1
+  if [ "$1 $2" = "SUCCESS FAILURE" ]; then echo "      the reason, from the end of the build log:"; reason < "$t/build.log" 2>/dev/null; fi; fi; }
+reason() {  # the lines with errors, or the last ones
+  local all; all=$(sed 's/^\[[^]]*\] //; /^ *$/d')
+  { grep -iE 'error|failed|refused|timed out|timeout|denied|too many' <<<"$all" || tail -n 12 <<<"$all"; } | tail -n 12 | cut -c1-220 | sed 's/^/      | /'; }
 trap 'exit 1' USR1   # stop may be called inside $( ), where exit is not enough
 stop() { exec >&2; echo "WRONG $1"
   jenkins job/fees/indexing/consoleText 2>/dev/null | grep -v "^[[:space:]]*at " | tail -n 8 | cut -c1-200
@@ -46,10 +50,11 @@ for b in json.load(sys.stdin)["builds"]:
     if not b["building"]: print(b["number"], b["result"], a.get("lastBuiltRevision", {}).get("SHA1")); break' 2>/dev/null; }
 wait_commit() {  # wait_commit <job>: until the newest commit of main is built
   until_ok 420 eval 'last "'"$1"'" | grep -q "$(g rev-parse HEAD)"' || stop "no build of the newest commit"
-  last "$1" | cut -d' ' -f2; }
+  jenkins "$1/lastCompletedBuild/consoleText" > "$t/build.log"; last "$1" | cut -d' ' -f2; }
 wait_number() {  # wait_number <job> <number>
   until_ok 420 eval '[ "$(last "'"$1"'" | cut -d" " -f1)" = '"$2"' ]' || stop "$1 has no build $2"
-  [ -z "${OUT:-}" ] || jenkins "$1/$2/consoleText" > "$OUT/log-$(basename "$1")-$2.txt"
+  jenkins "$1/$2/consoleText" > "$t/build.log"
+  [ -z "${OUT:-}" ] || cp "$t/build.log" "$OUT/log-$(basename "$1")-$2.txt"
   last "$1" | cut -d' ' -f2; }
 request() { gitea /pulls -d "{\"head\": \"$1\", \"base\": \"main\", \"title\": \"$1\"}" |
   python3 -c 'import json, sys; print(json.load(sys.stdin)["number"])'; }

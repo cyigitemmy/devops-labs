@@ -27,7 +27,7 @@ kubectl apply -f k8s/ >/dev/null || stop "apply"; settled
 expect 12-1 7 "version 1.3.0, no payment"
 PAGE=$page "$labs/lab11-2/users.sh" 400 > "$t/users.log" & families=$!; sleep 6
 kubectl delete pod "$(kubectl get pods -l app=web -o jsonpath='{.items[0].metadata.name}')" >/dev/null; settled
-sed -i 's/1\.3\.0/1.3.2/' k8s/{web,api,worker}.yaml; kubectl apply -f k8s/ >/dev/null; settled
+sed -i 's/1\.3\.0/1.3.2/' k8s/{web,api,worker}.yaml; kubectl apply -f k8s/ >/dev/null; settled; sleep 6   # the old pods say goodbye
 expect 12-1 9 "no release was taken back"
 kubectl set image deployment/web web=localhost:5000/fees-web:9.9.9 >/dev/null; sleep 12
 expect 12-1 8 "the bad release hangs"
