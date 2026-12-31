@@ -1,0 +1,7 @@
+# HELP fees_api_request_duration_seconds Time to answer a request
+# TYPE fees_api_request_duration_seconds histogram
+fees_api_request_duration_seconds_count{method="POST",status="201"} 104
+fees_api_request_duration_seconds_count{method="POST",status="500"} 9
+# HELP fees_payments_total Payments that were saved
+# TYPE fees_payments_total counter
+fees_payments_total 104.0

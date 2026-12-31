@@ -1,0 +1,37 @@
+name = "fees-pods"
+title = "Fees Desk: pods and queue"
+
+[[panel]]
+title = "Pods that are ready"
+unit = "short"
+legend = "{{pod}}"
+query = '''
+sum by (pod) (kube_pod_status_ready{namespace="fees", condition="true"})
+'''
+
+[[panel]]
+title = "Processors in use"
+unit = "short"
+legend = "{{pod}}"
+query = '''
+sum by (pod) (rate(
+  container_cpu_usage_seconds_total{namespace="fees", container!=""}[5m]))
+'''
+
+[[panel]]
+title = "Memory, as a part of the limit"
+unit = "percentunit"
+legend = "{{pod}}"
+query = '''
+max by (pod) (
+  container_memory_working_set_bytes{namespace="fees", container!=""})
+/ max by (pod) (
+  kube_pod_container_resource_limits{namespace="fees", resource="memory"})
+'''
+
+[[panel]]
+title = "Commands that the queue answers, per second"
+unit = "short"
+query = '''
+rate(redis_commands_processed_total{namespace="fees"}[5m])
+'''

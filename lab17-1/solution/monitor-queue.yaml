@@ -1,0 +1,8 @@
+# "Prometheus, please read these pods, too."
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata: { name: queue-watch, namespace: fees }
+spec:
+  selector: { matchLabels: { app: queue-watch } }
+  podMetricsEndpoints:
+    - { portNumber: 9121, path: /metrics, interval: 15s }

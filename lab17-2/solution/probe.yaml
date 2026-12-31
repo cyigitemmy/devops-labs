@@ -1,0 +1,10 @@
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata: { name: page, namespace: fees }
+spec:
+  interval: 15s
+  module: http_2xx                       # any answer from 200 to 299 is good
+  prober: { url: "page-watch.monitoring.svc:9115" }
+  targets:
+    staticConfig:
+      static: ["http://web.fees.svc:8080/"]

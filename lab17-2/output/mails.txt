@@ -1,0 +1,2 @@
+[FIRING:1] ReceiptsWaiting
+[RESOLVED] ReceiptsWaiting

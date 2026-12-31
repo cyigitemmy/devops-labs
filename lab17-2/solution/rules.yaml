@@ -1,0 +1,37 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata: { name: fees-desk, namespace: fees }
+spec:
+  groups:
+    - name: fees-desk
+      rules:
+        - alert: ReceiptsWaiting
+          expr: max(fees_receipts_waiting) > 0
+          for: 1m
+          labels: { severity: critical }
+          annotations:
+            summary: "{{ $value }} families have paid and have no receipt"
+            what_to_do: "Does the worker run? Does the queue answer?"
+        - alert: PageDown
+          expr: min(probe_success{job=~".*page.*"}) == 0 or absent(probe_success)
+          for: 1m
+          labels: { severity: critical }
+          annotations:
+            summary: "The page of Fees Desk does not open"
+            what_to_do: "Follow the way of a visitor: web, API, database"
+        - alert: PaymentsFailing
+          expr: |
+            sum(rate(fees_api_request_duration_seconds_count{status=~"5.."}[2m]))
+              / sum(rate(fees_api_request_duration_seconds_count[2m])) > 0.05
+          for: 1m
+          labels: { severity: critical }
+          annotations:
+            summary: "{{ $value | humanizePercentage }} of the requests fail"
+            what_to_do: "Look at the log of the API, then at the database"
+        - alert: QueueDown
+          expr: redis_up == 0 or absent(redis_up)
+          for: 1m
+          labels: { severity: warning }
+          annotations:
+            summary: "The queue does not answer, or nobody can ask it"
+            what_to_do: "kubectl get pods -l app=queue"

@@ -57,6 +57,8 @@ Do your own work in the `work` folder. Git ignores it.
 | `lab15-2` | 15.2 Ansible: roles, an encrypted secret, and releases by Jenkins |
 | `lab16-1` | 16.1 Python: a tool that finds idle resources (training cloud) |
 | `lab16-2` | 16.2 Python: backup and restore of disks with boto3 (AWS, or the training cloud) |
+| `lab17-1` | 17.1 Prometheus and Grafana: a cluster under observation |
+| `lab17-2` | 17.2 Alerts, mails and logs: an application that says when it needs help |
 | `fees-desk` | Source code of the sample application |
 
 | File | Purpose |

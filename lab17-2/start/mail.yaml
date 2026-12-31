@@ -1,0 +1,25 @@
+# A mailbox for tests (Mailpit). It takes every mail, and sends none away.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: mail, namespace: monitoring }
+spec:
+  selector: { matchLabels: { app: mail } }
+  template:
+    metadata: { labels: { app: mail } }
+    spec:
+      containers:
+        - name: mail
+          image: axllent/mailpit:v1.35.1
+          ports: [{ containerPort: 1025 }, { containerPort: 8025 }]
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { memory: 128Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: mail, namespace: monitoring }
+spec:
+  selector: { app: mail }
+  ports:
+    - { name: smtp, port: 1025 }
+    - { name: page, port: 8025 }

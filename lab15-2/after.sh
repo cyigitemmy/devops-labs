@@ -19,7 +19,9 @@ ANSIBLE_VAULT_PASSWORD_FILE=/dev/null ansible-playbook site.yaml --check 2>&1 | 
 # Jenkins and Gitea
 cd "$t" || exit 1
 # The machines of GitHub use Java 17 unless we choose another one, and start.sh wants 21.
-if [ -n "${GITHUB_ACTIONS:-}" ]; then sudo systemctl start ssh; [ -z "${JAVA_HOME_21_X64:-}" ] || sudo ln -sf "$JAVA_HOME_21_X64/bin/java" /usr/bin/java; fi
+if [ -n "${GITHUB_ACTIONS:-}" ]; then sudo systemctl start ssh; [ -z "${JAVA_HOME_21_X64:-}" ] || sudo ln -sf "$JAVA_HOME_21_X64/bin/java" /usr/bin/java
+  # Their /etc/environment sends every user to the private folders of "runner". Jenkins gets that of a normal Ubuntu.
+  echo 'PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"' | sudo tee /etc/environment >/dev/null; fi
 "$labs/lab09-1/start.sh" "$u" >"$t/log" 2>&1 || stop "lab09-1/start.sh"
 (cd ci && "$labs/lab09-1/solution/agent.sh")
 [ -z "${JENKINS_IMAGE:-}" ] || printf 'FROM %s\nCOPY jenkins.yaml /usr/share/jenkins/jenkins.yaml\n' "$JENKINS_IMAGE" > ci/jenkins/Dockerfile

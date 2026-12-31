@@ -1,0 +1,30 @@
+name = "fees-pods"
+title = "Fees Desk: pods and queue"
+
+[[panel]]
+title = "Pods that are ready"
+unit = "short"
+legend = "{{pod}}"
+query = '''
+sum by (pod) (kube_pod_status_ready{namespace="fees", condition="true"})
+'''
+
+[[panel]]
+title = "Processors in use"
+unit = "short"
+legend = "{{pod}}"
+query = '''
+'''
+
+[[panel]]
+title = "Memory, as a part of the limit"
+unit = "percentunit"
+legend = "{{pod}}"
+query = '''
+'''
+
+[[panel]]
+title = "Commands that the queue answers, per second"
+unit = "short"
+query = '''
+'''

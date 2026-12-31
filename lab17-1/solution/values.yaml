@@ -1,0 +1,26 @@
+# What we want to be different from the normal settings of the chart
+prometheus:
+  prometheusSpec:
+    image: { tag: v3.13.7-distroless }   # the version with long support
+    retention: 7d
+    resources:
+      requests: { cpu: 200m, memory: 512Mi }
+      limits: { memory: 1Gi }
+    # Read every monitor and every rule in the cluster, not only those
+    # that carry the label of this release
+    podMonitorSelectorNilUsesHelmValues: false
+    serviceMonitorSelectorNilUsesHelmValues: false
+    probeSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+
+grafana:
+  admin:
+    existingSecret: grafana-admin        # so no password stands in this file
+  defaultDashboardsTimezone: Africa/Lagos
+
+# In a kind cluster, these four listen only on their own machine.
+# In a cloud, the provider looks after them.
+kubeControllerManager: { enabled: false }
+kubeScheduler: { enabled: false }
+kubeEtcd: { enabled: false }
+kubeProxy: { enabled: false }

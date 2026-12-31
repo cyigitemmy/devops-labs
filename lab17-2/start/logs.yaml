@@ -1,0 +1,127 @@
+# Loki keeps the logs. Alloy fetches those of Fees Desk and brings them to Loki.
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: logs, namespace: monitoring }
+data:
+  loki.yaml: |
+    auth_enabled: false
+    server: { http_listen_port: 3100 }
+    common:
+      path_prefix: /loki
+      replication_factor: 1
+      ring: { kvstore: { store: inmemory } }
+      storage: { filesystem: { chunks_directory: /loki/chunks, rules_directory: /loki/rules } }
+    schema_config:
+      configs:
+        - from: "2026-01-01"
+          store: tsdb
+          object_store: filesystem
+          schema: v13
+          index: { prefix: index_, period: 24h }
+    limits_config: { retention_period: 72h }
+    compactor: { working_directory: /loki/compactor, retention_enabled: true, delete_request_store: filesystem }
+    analytics: { reporting_enabled: false }
+  config.alloy: |
+    discovery.kubernetes "pods" {
+      role = "pod"
+      namespaces { names = ["fees"] }
+    }
+    discovery.relabel "pods" {
+      targets = discovery.kubernetes.pods.targets
+      rule {
+        source_labels = ["__meta_kubernetes_pod_label_app"]
+        target_label  = "app"
+      }
+      rule {
+        source_labels = ["__meta_kubernetes_pod_name"]
+        target_label  = "pod"
+      }
+    }
+    loki.source.kubernetes "pods" {
+      targets    = discovery.relabel.pods.output
+      forward_to = [loki.write.loki.receiver]
+    }
+    loki.write "loki" {
+      endpoint { url = "http://loki:3100/loki/api/v1/push" }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: loki, namespace: monitoring }
+spec:
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: loki } }
+  template:
+    metadata: { labels: { app: loki } }
+    spec:
+      securityContext: { runAsUser: 10001, fsGroup: 10001 }
+      containers:
+        - name: loki
+          image: grafana/loki:3.7.11
+          args: ["-config.file=/etc/loki/loki.yaml"]
+          ports: [{ containerPort: 3100 }]
+          volumeMounts:
+            - { name: config, mountPath: /etc/loki }
+            - { name: data, mountPath: /loki }
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+      volumes:
+        - { name: config, configMap: { name: logs } }
+        - { name: data, emptyDir: {} }      # in production: a bucket
+---
+apiVersion: v1
+kind: Service
+metadata: { name: loki, namespace: monitoring }
+spec:
+  selector: { app: loki }
+  ports: [{ port: 3100 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: alloy, namespace: monitoring }
+spec:
+  selector: { matchLabels: { app: alloy } }
+  template:
+    metadata: { labels: { app: alloy } }
+    spec:
+      serviceAccountName: alloy
+      containers:
+        - name: alloy
+          image: grafana/alloy:v1.23.0
+          args: [run, /etc/alloy/config.alloy, --storage.path=/tmp/alloy, --disable-reporting]
+          volumeMounts: [{ name: config, mountPath: /etc/alloy }]
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+      volumes: [{ name: config, configMap: { name: logs } }]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: alloy, namespace: monitoring }
+---
+# Alloy may read pods and their logs, in the namespace fees only
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: read-logs, namespace: fees }
+rules:
+  - { apiGroups: [""], resources: [pods, pods/log], verbs: [get, list, watch] }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: read-logs, namespace: fees }
+subjects: [{ kind: ServiceAccount, name: alloy, namespace: monitoring }]
+roleRef: { kind: Role, name: read-logs, apiGroup: rbac.authorization.k8s.io }
+---
+# Grafana finds this by its label, like the dashboards
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: datasource-loki
+  namespace: monitoring
+  labels: { grafana_datasource: "1" }
+data:
+  loki.yaml: |
+    apiVersion: 1
+    datasources:
+      - { name: Loki, type: loki, uid: loki, access: proxy, url: "http://loki.monitoring:3100" }

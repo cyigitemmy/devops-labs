@@ -1,0 +1,9 @@
+PASS  [1]  version 1.4.0 of the API and of the worker runs
+PASS  [1]  measured: payments by 2 APIs, and receipts by 1 worker
+PASS  [1]  your dashboard shows requests, failures, times, waiting receipts
+PASS  [1]  alerts with patience, a level and advice: 3 of 3
+PASS  [1]  ReceiptsWaiting does not ask the worker about itself
+PASS  [2]  it has fired while the worker was away, and is quiet again
+PASS  [2]  the mailbox has both mails about it: 2
+PASS  [1]  the page opens, nothing critical burns, small alerts are quiet
+Score 10/10   ada-dev

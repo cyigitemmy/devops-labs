@@ -1,0 +1,18 @@
+   0 s                                     failing:       page: 1
+  15 s                                     failing:       page: 1
+  29 s                                     failing:       page: 0
+  44 s                                     failing: 0.23  page: 0
+  58 s                                     failing: 0.43  page: 0
+  72 s                                     failing: 0.54  page: 0
+  87 s                                     failing: 0.62  page: 0
+ 101 s                                     failing: 0.76  page: 0
+ 116 s  PageDown PaymentsFailing           failing: 1.00  page: 0
+ 130 s  PageDown PaymentsFailing           failing: 1.00  page: 0
+ 145 s  PageDown PaymentsFailing           failing: 1.00  page: 0
+ 159 s  PageDown PaymentsFailing           failing: 1.00  page: 0
+ 173 s  PageDown PaymentsFailing           failing: nan   page: 0
+ 188 s  PageDown PaymentsFailing           failing: nan   page: 0
+ 202 s  PageDown                           failing: nan   page: 0
+ 217 s  PageDown                           failing: nan   page: 0
+ 231 s  PageDown                           failing: nan   page: 0
+ 245 s  PageDown                           failing: nan   page: 0

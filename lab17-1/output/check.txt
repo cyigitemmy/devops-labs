@@ -1,0 +1,9 @@
+PASS  [1]  the stack runs: 8 of 8 pods, Prometheus 3.13.7
+PASS  [2]  every target answers: 23
+PASS  [1]  no password of Grafana stands in your files
+PASS  [2]  the queue is measured, and the network rules are as strict as before
+PASS  [1]  your dashboard shows which pods are ready
+PASS  [1]  your dashboard shows the processors
+PASS  [1]  your dashboard shows the memory, compared with its limit
+PASS  [1]  your dashboard shows the commands of the queue
+Score 10/10   ada-dev

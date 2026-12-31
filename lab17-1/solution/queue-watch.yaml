@@ -1,0 +1,9 @@
+# A translator: it asks Redis, and answers in the language of Prometheus
+image: oliver006/redis_exporter
+tag: v1.101.1
+user: 59000
+port: 9121
+check: tcp
+env: { REDIS_ADDR: "redis://queue:6379" }
+memory: 32Mi
+memoryLimit: 64Mi

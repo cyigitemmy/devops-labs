@@ -1,0 +1,23 @@
+# Opens pages from outside, as a visitor does (the "blackbox exporter")
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: page-watch, namespace: monitoring }
+spec:
+  selector: { matchLabels: { app: page-watch } }
+  template:
+    metadata: { labels: { app: page-watch } }
+    spec:
+      containers:
+        - name: page-watch
+          image: prom/blackbox-exporter:v0.30.0
+          ports: [{ containerPort: 9115 }]
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { memory: 64Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: page-watch, namespace: monitoring }
+spec:
+  selector: { app: page-watch }
+  ports: [{ port: 9115 }]

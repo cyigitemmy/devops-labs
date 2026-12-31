@@ -1,0 +1,21 @@
+# Who gets which alert, and how
+alertmanager:
+  config:
+    route:
+      receiver: nobody           # everything else stands on the page only
+      group_by: [alertname]
+      group_wait: 10s            # collect, before the first mail
+      group_interval: 1m         # news about a group
+      repeat_interval: 4h        # the same again
+      routes:
+        - matchers: ['severity = "critical"']
+          receiver: team
+    receivers:
+      - name: nobody
+      - name: team
+        email_configs:
+          - to: fees-team@example.com
+            from: alerts@example.com
+            smarthost: mail.monitoring.svc:1025
+            require_tls: false   # only for this mailbox inside the cluster
+            send_resolved: true

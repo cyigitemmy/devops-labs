@@ -1,0 +1,9 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata: { name: fees-desk, namespace: fees }
+spec:
+  selector:
+    matchExpressions: [{ key: app, operator: In, values: [api, worker] }]
+  podMetricsEndpoints:
+    - { portNumber: 8081, interval: 15s }      # the API
+    - { portNumber: 9100, interval: 15s }      # the worker

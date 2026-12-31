@@ -19,6 +19,9 @@
 | Jenkins image | `jenkins/jenkins:2.580.3-lts-jdk21`; plugins in `lab09-1/platform/jenkins/plugins.txt` | Chapter 9 |
 | AWS CLI | 2.44.10 | Chapters 10, 11, 14 and 16 |
 | Training cloud (Moto) | `motoserver/moto:5.2.7` | Chapters 10, 11, 14 and 16 |
+| kube-prometheus-stack (Helm chart) | 96.14.0, with Prometheus 3.13.7 (LTS), Alertmanager 0.35.1, Grafana 13.4.1 | Chapter 17 |
+| Loki, Alloy | 3.7.11, 1.23.0 | Laboratory 17.2 |
+| Redis exporter, Blackbox exporter, Mailpit | 1.101.1, 0.30.0, 1.35.1 | Chapter 17 |
 | boto3, Moto, pytest (Python packages) | 1.45.11, 5.2.7, 9.2.0 | Chapter 16 |
 | nginx image | `nginx:1.30-alpine` | Chapter 11 |
 | kind | 0.33.0 | Chapters 12 and 13 |
@@ -39,7 +42,7 @@ Corrections and updates are recorded here, newest first:
   `lab03-2` is now `lab05-2`, and `lab05-1` and `lab05-2` are now `lab08-1` and
   `lab08-2`. Laboratories 2.1 to 5.1, 5.3, 6.1, 6.2, 7.1, 7.2, 9.1 to 9.3, 10.1, 10.2,
   11.1, 11.2, 12.1, 12.2, 13.1, 13.2, 14.1, 14.2, 15.1, 15.2,
-  16.1 and 16.2 were added. Laboratories 10.1, 10.2, 11.1, 14.2 and 16.2 were
+  16.1, 16.2, 17.1 and 17.2 were added. Laboratories 10.1, 10.2, 11.1, 14.2 and 16.2 were
   tested in the training cloud, and not yet in a real AWS account.
 - Kubernetes 1.38 appeared on 16 December 2026. Chapters 12 and 13 use 1.37, because kind 0.33.0
   brings this version. Nothing in the laboratories depends on the difference.
