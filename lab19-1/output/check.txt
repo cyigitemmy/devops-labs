@@ -1,0 +1,9 @@
+PASS  [1]  your rules measure the target: 4 of 4
+PASS  [2]  rule and counters agree: 304 of 12601 failed, budget left -149 %
+PASS  [1]  BudgetBurning looks at two windows, is critical, and gives advice
+PASS  [1]  it has fired in a rush, and is quiet now
+PASS  [2]  the crowd that broke Fees Desk is now served: 300 families, 1 failed
+PASS  [1]  95 of 100 payments within five seconds, in that rush: 4.877 s
+PASS  [1]  the API asks a pool: 2 copies, together at most 30 connections
+PASS  [1]  your report has 5 written parts of 5, and 3 changes
+Score 10/10   ada-dev

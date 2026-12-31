@@ -1,0 +1,19 @@
+<jenkins.branch.OrganizationFolder plugin="branch-api">
+  <description>Every repository of the organisation services with a Jenkinsfile</description>
+  <navigators>
+    <org.jenkinsci.plugin.gitea.GiteaSCMNavigator plugin="gitea">
+      <serverUrl>http://gitea:3000</serverUrl>
+      <repoOwner>services</repoOwner>
+      <credentialsId>gitea-robot</credentialsId>
+      <traits>
+        <org.jenkinsci.plugin.gitea.BranchDiscoveryTrait><strategyId>1</strategyId></org.jenkinsci.plugin.gitea.BranchDiscoveryTrait>
+        <org.jenkinsci.plugin.gitea.OriginPullRequestDiscoveryTrait><strategyId>1</strategyId></org.jenkinsci.plugin.gitea.OriginPullRequestDiscoveryTrait>
+      </traits>
+    </org.jenkinsci.plugin.gitea.GiteaSCMNavigator>
+  </navigators>
+  <projectFactories>
+    <org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory plugin="workflow-multibranch">
+      <scriptPath>Jenkinsfile</scriptPath>
+    </org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProjectFactory>
+  </projectFactories>
+</jenkins.branch.OrganizationFolder>

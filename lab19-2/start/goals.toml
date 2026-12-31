@@ -1,0 +1,3 @@
+# Your goals, in minutes. Set them BEFORE the drill, with the bursar and not alone.
+rpo = 0        # recovery point objective: so many minutes of payments may be lost
+rto = 0        # recovery time objective: so long may Fees Desk be away

@@ -1,0 +1,9 @@
+Before the fire: 23 payments
+12:51:46  +9 s  The cluster is gone
+12:52:17  +40 s  A new, empty cluster
+12:53:58  +141 s  Argo CD is there
+20 payments are back
+12:54:23  +166 s  The data are back
+12:54:44  +187 s  The page opens
+Lost: 3 payments. Away: 3 min 7 s.
+Written to recovery/drill.toml. Compare it with recovery/goals.toml.

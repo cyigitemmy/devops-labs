@@ -1,0 +1,43 @@
+# Written by a colleague: "Every five minutes, compressed to save space. Always green!"
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: backup, namespace: fees }
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 240
+      template:
+        metadata: { labels: { app: backup } }
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 70
+            seccompProfile: { type: RuntimeDefault }
+          containers:
+            - name: backup
+              image: registry.local/fees-backup:1.0
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities: { drop: [ALL] }
+              envFrom: [{ secretRef: { name: backup } }]
+              env:
+                - { name: PGHOST, value: db }
+                - { name: PGUSER, value: fees }
+                - { name: PGDATABASE, value: fees }
+                - { name: PGCONNECT_TIMEOUT, value: "10" }
+                - { name: RESTIC_CACHE_DIR, value: /tmp/restic }
+                - name: PGPASSWORD
+                  valueFrom: { secretKeyRef: { name: fees-db, key: DB_PASSWORD } }
+              command: [sh, -c]
+              args:
+                - >-
+                  pg_dump --format=custom | gzip |
+                  restic backup --host fees --stdin --stdin-filename fees.dump
+              resources:
+                requests: { cpu: 50m, memory: 128Mi }
+                limits: { memory: 256Mi }

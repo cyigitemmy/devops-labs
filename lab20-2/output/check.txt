@@ -1,0 +1,11 @@
+PASS  [1]  built from nothing by one command, in 11 minutes
+PASS  [1]  as in Git, and healthy: 10 of 10 applications
+PASS  [1]  release 2.0.0 is in production: signed, and brought by the robot
+PASS  [1]  an unsigned image is refused, and no password lies in Git
+PASS  [1]  other teams use the path: 1 of 1 services run
+PASS  [1]  watched: 5 of 5 rules, 0 targets down, budget used up or unknown
+PASS  [1]  backup: 22 payments, 0 min old. Before the last rebuild, 5 of 5 live
+PASS  [1]  surprises repaired: 1 min, 2 min, 2 min, 1 min, 1 min, 1 min
+PASS  [1]  docs/review.md speaks of 6 surprises
+PASS  [1]  design: 365 words; 3 decisions; $211.39 a month, $0.0035 a payment
+Score 10/10   ada-dev

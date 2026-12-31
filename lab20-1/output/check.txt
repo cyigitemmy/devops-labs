@@ -1,0 +1,9 @@
+PASS  [1]  the catalog has 2 services, each with an owner, written by the robot
+PASS  [2]  in production with their newest commit, and signed: 2 of 2
+PASS  [1]  every service names a version of the path, and so does the template
+PASS  [1]  new-service refuses a bad name, a missing owner, and a missing text
+        ordering check-00ae09 ...
+PASS  [3]  from the order to production without a hand: 1.0 minutes
+PASS  [1]  it is safe without having asked: signed, limited, closed, not root
+PASS  [1]  retired: gone from production, and its code is in the archive
+Score 10/10   ada-dev

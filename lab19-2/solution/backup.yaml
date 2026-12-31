@@ -1,0 +1,56 @@
+# A backup every five minutes. If pg_dump fails, the job fails, and nothing is saved.
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: backup, namespace: fees }
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 240
+      template:
+        metadata: { labels: { app: backup } }
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 70
+            seccompProfile: { type: RuntimeDefault }
+          containers:
+            - name: backup
+              image: registry.local/fees-backup:1.0
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities: { drop: [ALL] }
+              envFrom: [{ secretRef: { name: backup } }]
+              env:
+                - { name: PGHOST, value: db }
+                - { name: PGUSER, value: fees }
+                - { name: PGDATABASE, value: fees }
+                - { name: PGCONNECT_TIMEOUT, value: "10" }
+                - { name: RESTIC_CACHE_DIR, value: /tmp/restic }
+                - name: PGPASSWORD
+                  valueFrom: { secretKeyRef: { name: fees-db, key: DB_PASSWORD } }
+              command: [sh, -ec]
+              args:
+                - |
+                  sleep 3   # the network of a new pod needs a moment
+                  # No table? Then this is an empty database, and not ours
+                  psql -Atc "SELECT count(*) || ' payments' FROM payments"
+                  restic backup --host fees --stdin-filename fees.dump \
+                    --stdin-from-command -- pg_dump --format=custom
+              resources:
+                requests: { cpu: 50m, memory: 128Mi }
+                limits: { memory: 256Mi }
+---
+# The backup may enter the database, and nobody may enter the backup.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: db-from-backup, namespace: fees }
+spec:
+  podSelector: { matchLabels: { app: db } }
+  ingress:
+    - from: [{ podSelector: { matchLabels: { app: backup } } }]
+      ports: [{ port: 5432 }]

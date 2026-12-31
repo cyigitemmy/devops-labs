@@ -1,0 +1,2 @@
+@Library('path@v1') _
+service()

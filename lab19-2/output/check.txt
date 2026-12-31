@@ -1,0 +1,9 @@
+PASS  [1]  the backup comes from Git: 6 of 6 applications are in order
+PASS  [2]  the newest backup can be opened: 20 of 20 payments, 0 minutes old
+PASS  [1]  if pg_dump fails, the job fails, too
+PASS  [1]  with the key of the cluster, nobody can delete a backup
+PASS  [1]  no password lies in Git
+PASS  [2]  after the fire, in a new cluster: 20 of 23 payments are back
+PASS  [1]  goals and drill: lost 0 minutes (goal 10), away 3.1 (goal 30)
+PASS  [1]  the store is healthy (restic check)
+Score 10/10   ada-dev

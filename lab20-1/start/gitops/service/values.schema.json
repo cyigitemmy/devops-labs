@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["owner", "description", "image", "tag"],
+  "additionalProperties": false,
+  "properties": {
+    "owner": { "type": "string", "minLength": 2 },
+    "description": { "type": "string", "minLength": 10 },
+    "image": { "type": "string", "pattern": "^registry\\.local/" },
+    "tag": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "replicas": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "port": { "type": "integer", "minimum": 1024 },
+    "memory": { "type": "string" },
+    "cpu": { "type": "string" },
+    "global": { "type": "object" }
+  }
+}

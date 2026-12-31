@@ -1,0 +1,8 @@
+# What would this platform cost in a cloud, each month? In US dollars.
+# Look the prices up today, and write down where: they change.
+source = ""
+payments_each_month = 60000
+total = 0.0
+
+[lines]
+# "two servers, 4 processors and 16 GB" = 0.0

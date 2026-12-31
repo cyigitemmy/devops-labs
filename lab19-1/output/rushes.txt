@@ -1,0 +1,5 @@
+# without the pool
+300 families: 3300 payments, 266 failed (8.06 %), 95 % within 3.241 s
+# with the pool: cold, and then warm
+300 families: 3087 payments, 1 failed (0.03 %), 95 % within 4.877 s
+300 families: 3300 payments, 1 failed (0.03 %), 95 % within 3.045 s

@@ -12,11 +12,11 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 120
     strategy:
       fail-fast: false          # one red part must not hide the others
       matrix:
-        part: ["lab0[1-6]*", "lab0[78]*", "lab09*", "lab10*", "lab11-1*", "lab11-2*", "lab12-1*", "lab12-2*", "lab13-1*", "lab13-2*", "lab14*", "lab15*", "lab16*", "lab17-1*", "lab17-2*", "lab18-1*", "lab18-2*"]
+        part: ["lab0[1-6]*", "lab0[78]*", "lab09*", "lab10*", "lab11-1*", "lab11-2*", "lab12-1*", "lab12-2*", "lab13-1*", "lab13-2*", "lab14*", "lab15*", "lab16*", "lab17-1*", "lab17-2*", "lab18-1*", "lab18-2*", "lab19-1*", "lab19-2*", "lab20-1*", "lab20-2*"]
     steps:
       # Plain Git is used here, so no outside action has to be trusted.
       - name: Get the files

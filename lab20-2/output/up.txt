@@ -1,0 +1,9 @@
+15:59:50  +0 min  1. Jenkins, Gitea, registry, cluster, Argo CD, Kyverno
+16:02:37  +2 min  2. The path for new services
+16:02:40  +2 min  3. The monitoring
+16:05:58  +6 min  4. What Git says about production
+16:05:58  +6 min  5. The store for the backups
+5 payments are back
+16:06:07  +6 min  6. Fees Desk goes through its own pipeline
+16:09:09  +9 min  7. The first service of another team
+16:10:21  +10 min  Everything is there.

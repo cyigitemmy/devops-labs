@@ -1,0 +1,4 @@
+Failed to load target state: [...] Error: values don't meet the
+specifications of the schema(s) in the following chart(s):
+service:
+- at '/replicas': maximum: got 50, want 5

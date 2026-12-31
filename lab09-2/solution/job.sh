@@ -13,7 +13,7 @@ gitea -d '{"type": "gitea", "active": true, "events": ["push", "pull_request"],
   "config": {"url": "http://jenkins:8088/gitea-webhook/post", "content_type": "json"}}' "$api/hooks"
 gitea -d '{"rule_name": "main", "enable_push": false, "enable_status_check": true,
   "status_check_contexts": ["*/pr-main"]}' "$api/branch_protections"
-post -X POST "$url/job/fees-desk/disable"
+post -X POST "$url/job/fees-desk/disable" 2>/dev/null || true   # the job of Laboratory 9.1, if it is there
 post --data-binary @- "$url/createItem?name=fees" <<X
 <org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject plugin="workflow-multibranch">
   <sources class="jenkins.branch.MultiBranchProject\$BranchSourceList" plugin="branch-api"><data><jenkins.branch.BranchSource>

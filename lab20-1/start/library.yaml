@@ -1,0 +1,10 @@
+  globalLibraries:                # the path that every service walks
+    libraries:
+      - name: path
+        defaultVersion: main
+        retriever:
+          modernSCM:
+            scm:
+              git:
+                remote: http://gitea:3000/platform/path.git
+                credentialsId: gitea-robot

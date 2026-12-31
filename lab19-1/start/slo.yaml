@@ -1,0 +1,18 @@
+# The reliability target of Fees Desk: of 100 payments, 99 succeed, counted over the
+# last hour. (In production one takes 28 or 30 days. Our month lasts one hour.)
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata: { name: fees-slo, namespace: fees }
+spec:
+  groups:
+    - name: fees-slo
+      interval: 15s
+      rules:
+        # Which part of the requests failed? One question, three windows
+        - record: fees:failed:ratio1m
+          expr: |
+            (sum(rate(fees_api_request_duration_seconds_count{status=~"5.."}[1m])) or vector(0))
+              / sum(rate(fees_api_request_duration_seconds_count[1m]))
+        # TODO: the same for five minutes (ratio5m) and for one hour (ratio1h)
+        # TODO: fees:budget:left. 1 means untouched, 0 means used up
+        # TODO: the alert BudgetBurning

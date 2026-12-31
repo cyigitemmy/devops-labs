@@ -3,7 +3,14 @@
 # shellcheck shell=bash disable=SC2154,SC2034
 here13=$labs/lab13-2; echo "== 13.2"
 places() { kubectl get pods -o custom-columns=POD:.metadata.name,NODE:.spec.nodeName; }
-measured() { for _ in $(seq 30); do kubectl get hpa web --no-headers | grep -q unknown || return; sleep 5; done; }  # Metrics Server may have had to move, too
+# New pods have no measurements in their first minute, and Metrics Server may have had to move, too.
+measured() {
+  for _ in $(seq 36); do
+    if ! kubectl get hpa web --no-headers | grep unknown >/dev/null &&
+       [ "$(kubectl top pods --no-headers 2>/dev/null | wc -l)" -ge 4 ]; then return; fi
+    sleep 5
+  done
+}
 expect 13-2 2 "only Laboratory 13.1"
 if [ -n "${METRICS:-}" ]; then kubectl apply -f "$METRICS" >/dev/null; kubectl -n kube-system rollout status deployment metrics-server --timeout=180s
 else "$here13/metrics.sh" >"$t/log" 2>&1 || { tail "$t/log"; stop "metrics.sh"; }; fi

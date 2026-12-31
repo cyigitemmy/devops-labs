@@ -1,0 +1,5 @@
+# A service says only what is different. Everything else is decided here.
+replicas: 2
+port: 8080
+memory: 64Mi
+cpu: 25m

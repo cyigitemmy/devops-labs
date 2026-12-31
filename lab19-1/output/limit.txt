@@ -1,0 +1,5 @@
+25 families: 150 payments, 0 failed (0.00 %), 95 % within 0.659 s
+50 families: 300 payments, 0 failed (0.00 %), 95 % within 1.261 s
+100 families: 600 payments, 0 failed (0.00 %), 95 % within 2.112 s
+200 families: 1200 payments, 36 failed (3.00 %), 95 % within 2.993 s
+300 families: 3300 payments, 266 failed (8.06 %), 95 % within 3.241 s

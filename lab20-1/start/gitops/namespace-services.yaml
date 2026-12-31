@@ -1,0 +1,21 @@
+# Here live the services of all teams. The rules hold for everybody.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: services
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    images: signed                       # Kyverno looks at this
+---
+# First everything is closed. Each service opens only its own door.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: closed, namespace: services }
+spec: { podSelector: {}, policyTypes: [Ingress] }
+---
+# No team can use up the machine of the others.
+apiVersion: v1
+kind: ResourceQuota
+metadata: { name: fair-share, namespace: services }
+spec:
+  hard: { pods: "30", requests.cpu: "2", requests.memory: 2Gi, limits.memory: 4Gi }

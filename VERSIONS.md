@@ -25,6 +25,9 @@
 | Gitleaks, Trivy, cosign | 8.30.1, 0.77.0, 3.1.7; the guards name them by digest | Chapter 18 |
 | Argo CD (Helm chart `argo-cd`) | 3.6.7 (10.21.2) | Chapter 18 |
 | Kyverno (Helm chart) | 1.20.0 (3.10.0) | Chapter 18 |
+| k6 | `grafana/k6:2.4.0` | Chapter 19 |
+| PgBouncer | `edoburu/pgbouncer:v1.26.2-p0` | Chapter 19 |
+| restic, rest-server | 0.20.0, 0.15.0 | Chapter 19 |
 | PostgreSQL driver of Fees Desk | 42.7.7 in `fees-desk` on purpose: it has known weaknesses, which you find and repair in Laboratory 18.1 (42.7.15) | Chapter 18 |
 | boto3, Moto, pytest (Python packages) | 1.45.11, 5.2.7, 9.2.0 | Chapter 16 |
 | nginx image | `nginx:1.30-alpine` | Chapter 11 |
@@ -46,7 +49,7 @@ Corrections and updates are recorded here, newest first:
   `lab03-2` is now `lab05-2`, and `lab05-1` and `lab05-2` are now `lab08-1` and
   `lab08-2`. Laboratories 2.1 to 5.1, 5.3, 6.1, 6.2, 7.1, 7.2, 9.1 to 9.3, 10.1, 10.2,
   11.1, 11.2, 12.1, 12.2, 13.1, 13.2, 14.1, 14.2, 15.1, 15.2,
-  16.1, 16.2, 17.1, 17.2, 18.1 and 18.2 were added. Laboratories 10.1, 10.2, 11.1, 14.2 and 16.2 were
+  16.1, 16.2, 17.1, 17.2, 18.1, 18.2, 19.1, 19.2, 20.1 and 20.2 were added. Laboratories 10.1, 10.2, 11.1, 14.2 and 16.2 were
   tested in the training cloud, and not yet in a real AWS account.
 - Kubernetes 1.38 appeared on 16 December 2026. Chapters 12 and 13 use 1.37, because kind 0.33.0
   brings this version. Nothing in the laboratories depends on the difference.

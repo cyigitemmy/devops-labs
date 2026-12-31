@@ -1,0 +1,11 @@
+# What would this platform cost in a cloud, each month? In US dollars.
+source = "AWS price pages for us-east-1, on demand, read on 31 December 2026"
+payments_each_month = 60000
+total = 211.39
+
+[lines]
+"three servers m7g.large, 2 processors and 8 GB, 730 hours at 0.0816" = 178.70
+"three disks of 50 GB, gp3, at 0.08 for each GB" = 12.00
+"one load balancer, 730 hours at 0.0225, with little traffic" = 16.43
+"backups and logs in S3, 40 GB" = 0.92
+"traffic to the internet, 137 GB, of which 100 are free" = 3.34

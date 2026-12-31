@@ -1,0 +1,4 @@
+apiVersion: v2
+name: service
+description: What every service on our platform gets, without asking for it
+version: 1.0.0

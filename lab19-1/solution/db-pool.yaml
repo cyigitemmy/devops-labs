@@ -1,0 +1,14 @@
+# PgBouncer: many programs come in, and few connections go on to the database
+image: edoburu/pgbouncer
+tag: v1.26.2-p0
+user: 70
+replicas: 2
+port: 5432
+check: tcp
+secret: true                 # it logs in at the database for the others
+env:
+  LISTEN_PORT: "5432"
+  AUTH_TYPE: scram-sha-256
+  POOL_MODE: transaction     # a connection is lent for one transaction only
+  MAX_CLIENT_CONN: "1000"    # so many may come in, to each copy
+  DEFAULT_POOL_SIZE: "15"    # so many go on to the database, from each copy

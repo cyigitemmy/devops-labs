@@ -1,0 +1,4 @@
+# What the platform must know. Everything else, it decides itself.
+owner: SERVICE_OWNER
+description: SERVICE_DESCRIPTION
+replicas: 2

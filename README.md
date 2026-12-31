@@ -61,6 +61,10 @@ Do your own work in the `work` folder. Git ignores it.
 | `lab17-2` | 17.2 Alerts, mails and logs: an application that says when it needs help |
 | `lab18-1` | 18.1 A pipeline that refuses: secrets, weak libraries, signed images |
 | `lab18-2` | 18.2 GitOps with Argo CD: a cluster that looks after itself |
+| `lab19-1` | 19.1 How many families? A target, a load test, and the hidden limit |
+| `lab19-2` | 19.2 The fire: a backup that tells the truth, and a drill with a clock |
+| `lab20-1` | 20.1 One command, one service: a golden path for other teams |
+| `lab20-2` | 20.2 The master project: a platform built by one command, and six surprises |
 | `fees-desk` | Source code of the sample application |
 
 | File | Purpose |

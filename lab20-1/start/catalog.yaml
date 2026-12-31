@@ -1,0 +1,25 @@
+# One file in services/ is one service in production. No file, no service.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata: { name: catalog, namespace: argocd }
+spec:
+  goTemplate: true
+  # TODO: a generator of the kind git, which finds the files services/*.yaml
+  generators: []
+  template:
+    metadata:
+      name: 'service-{{ trimSuffix ".yaml" .path.filename }}'
+      labels: { kind: service }
+    spec:
+      project: default
+      source:
+        repoURL: http://git.local:3000/USERNAME/fees-prod.git
+        targetRevision: main
+        path: service
+        helm:
+          releaseName: '{{ trimSuffix ".yaml" .path.filename }}'
+          valueFiles: ["../services/{{ .path.filename }}"]
+      destination: { server: "https://kubernetes.default.svc", namespace: services }
+      syncPolicy:
+        automated: { selfHeal: true, prune: true }
+        retry: { limit: 5, refresh: true, backoff: { duration: 10s, maxDuration: 1m } }
