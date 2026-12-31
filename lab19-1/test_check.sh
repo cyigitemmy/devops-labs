@@ -32,9 +32,13 @@ wait_for 180 "the rules have answers" 'fees:budget:left'; sleep 45
 expect 4 "targets, and quiet days"
 # how many can it take?
 for n in 25 50 100 200; do rush $n 30; [ $n != 25 ] || say '[ $ended = 0 ]' "a small crowd is served"; done
-rush "$families"; say '[ $ended != 0 ]' "$families families are too many"
+# A faster computer loses fewer payments, and the alert stays quiet. Then send more families.
+burning='ALERTS{alertname="BudgetBurning",alertstate="firing"}'
+fires() { local n; for ((n = 0; n < 60; n += 5)); do [ -n "$(ask "$burning")" ] && return; sleep 5; done; return 1; }
+while rush "$families"; ! { [ $ended != 0 ] && fires; }; do
+  families=$((families + 100)); [ $families -le 800 ] || stop "even 700 families are served"; done
+echo "ok    $families families are too many, and BudgetBurning fires"
 kubectl logs -n fees -l app=api --since=2m --tail=5000 | grep -oE 'FATAL.*|The connection attempt failed' | sort | uniq -c
-wait_for 90 "BudgetBurning fires" 'ALERTS{alertname="BudgetBurning",alertstate="firing"}'
 echo "      left of the budget: $(ask 'fees:budget:left' | cut -d' ' -f1)"
 # the pool
 cp "$here/solution/db-pool.yaml" values/; kubectl apply -f "$here/solution/network-pool.yaml" >/dev/null
@@ -43,7 +47,7 @@ echo "env: { DB_HOST: db-pool }" >> values/api.yaml
 helm upgrade api chart -f values/api.yaml --rollback-on-failure --timeout 4m >"$t/log" 2>&1 || stop "api"
 rush "$families" & rushing=$!; sleep 40; echo "      connections in the database: $(connections)"; wait $rushing
 rush "$families"; say '[ $ended = 0 ]' "the same families are served"
-wait_gone 400 "the alert is quiet again" 'ALERTS{alertname="BudgetBurning",alertstate="firing"}'
+wait_gone 400 "the alert is quiet again" "$burning"
 expect 9 "no report yet"; cp "$here/solution/postmortem.md" reliability/
 expect 10 "correct answer"; expect 0 "another learner's work" someone-else
 kubectl -n monitoring get secret grafana-admin >/dev/null; echo "      left of the budget: $(ask 'fees:budget:left' | cut -d' ' -f1)"
