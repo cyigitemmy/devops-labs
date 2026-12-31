@@ -34,7 +34,7 @@ wait_for 120 "the page is watched" 'probe_success == 1'; expect 17-2 10 "correct
 kubectl scale statefulset/db --replicas=0 >/dev/null; begin=$(date +%s)
 for _ in {1..18}; do
   printf '%4s s  %-34s failing: %-5s page: %s\n' $(($(date +%s) - begin)) "$(ask 'ALERTS{alertstate="firing",severity="critical"}' | awk '{print $2}' | sort | xargs)" \
-    "$(ask 'sum(rate(fees_api_request_duration_seconds_count{status=~"5.."}[2m])) / sum(rate(fees_api_request_duration_seconds_count[2m]))' | awk '{printf "%.2f", $1}')" \
+    "$(ask 'sum(rate(fees_api_request_duration_seconds_count{status=~"5.."}[2m])) / sum(rate(fees_api_request_duration_seconds_count[2m]))' | awk '{if ($1 == "nan") print "nan"; else printf "%.2f", $1}')" \
     "$(ask 'probe_success' | cut -d. -f1)"; sleep 14; done | tee "$t/database"; keepout "$t/database" database.txt
 expect 17-2 6 "the database is away"
 if tail -1 "$t/database" | grep -q "PageDown  *failing: nan"; then echo "ok    only the watcher from outside still tells the truth"; else echo "WRONG the end of the story"; bad=1; fi
